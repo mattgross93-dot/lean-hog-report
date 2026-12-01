@@ -1,1449 +1,1479 @@
 {
-  "REPORT_DATE": "2026-11-30",
-  "FX_USDCAD": 1.432,
-  "FX_ASOF": "2026-11-18 (USD/CAD 1.4327 intraday high / ~1.4320 quoted, FXStreet via Mitrade; corroborated by Trading Economics 2026-11-16 'touched 1.43'. No 2026-11-20 close obtainable; dated honestly at 2026-11-18, not carried forward to today. Replaces a 1.385 figure dated 2026-11-05.)",
-  "NEGOTIATED": {
-    "asof": "2026-11-30",
-    "src": "2026-11-30 RUN. BASIS CHANGE, STATED PLAINLY. The headline now comes from LM_HG203 / AMS 2675 'DAILY DIRECT HOGS PLANT DELIVERED as of 1:30 PM', NATIONAL, dated Nov 30, 2026 - the SAME-DAY negotiated report - read from the PRIMARY USDA AMS 'National Daily Hog and Pork Summary'. Previous runs took this block from the LM_HG201 PRIOR-DAY table instead, which is structurally incapable of ever being fresh: validate.py grades this series at a 1-day limit and labels it 'Daily, ~2:00pm CT', which is LM_HG203's 1:30 PM timing, so LM_HG203 is what the gate was written for and the block had been reading the wrong report. Carcass base weighted average 33.23 on 5,285 head, range 32.00-34.00, 'Change from Prior Day: (-$0.14)', implying 33.37 on 2026-11-27. CROSS-CHECKED: the same document's IOWA/MINNESOTA print (AMS 2675/LM_HG206) gives 33.24, agreeing with the national 33.23 to the cent - an independently compiled regional sub-report, so a column mis-parse would show up as a divergence. The document prints this section WITHOUT column labels - raw text '$32.00 $34.00 $15.25 $29.50' then '$33.23 $23.51' with 'Head Count 5,285 2,533' - so the assignment is read off the section's own chart title, 'Negotiated Barrow and Gilts: Carcass Base Price Live Price': carcass range 32.00-34.00 and weighted average 33.23 on 5,285 head, live range 15.25-29.50 and weighted average 23.51 on 2,533 head. The 33.23/23.51 ratio of 0.71 is the normal carcass-to-live relationship, which supports that reading. SECOND SUPPORT for the magnitude: Barchart reported USDA's national base hog price at $31.80 on Friday 2026-11-20 - the same LM_HG203 series, same order of magnitude, confirming 33.23 is a national base print and not a mis-picked column. || SERIES MIXES TWO BASES - KNOWN AND DELIBERATE. 'Nov 25' 34.48 and 'Nov 27' 35.06 are LM_HG201 prior-day negotiated base prices (34.48 was already held in this file's PURCHASE_TYPES from the previous run; 35.06 is today's prior-day NEG column). 'Nov 30' 33.23 is LM_HG203 same-day. The two reports measure the same thing on a different footing - purchase day versus slaughter day - and differ by about a point. roll5 35.64 is therefore a mixed-basis mean of Nov 17 38.75, Nov 18 36.70, Nov 25 34.48, Nov 27 35.06 and Nov 30 33.23. A future run should put the whole series on LM_HG203 once enough same-day history accumulates. || This block is REPORTED BUT DELIBERATELY EXCLUDED FROM PI, as before, and negotiated is only 1.2% of producer-sold head today.",
-    "value": 33.23,
-    "prior": 33.37,
-    "chg": -0.14,
-    "low": 32.0,
-    "high": 34.0,
-    "roll5": 35.64,
-    "head": 5285,
-    "series": [
-      [
-        "Nov 4",
-        41.85
-      ],
-      [
-        "Nov 5",
-        41.79
-      ],
-      [
-        "Nov 6",
-        46.21
-      ],
-      [
-        "Nov 9",
-        49.43
-      ],
-      [
-        "Nov 10",
-        43.25
-      ],
-      [
-        "Nov 16",
-        40.04
-      ],
-      [
-        "Nov 17",
-        38.75
-      ],
-      [
-        "Nov 18",
-        36.7
-      ],
-      [
-        "Nov 25",
-        34.48
-      ],
-      [
-        "Nov 27",
-        35.06
-      ],
-      [
-        "Nov 30",
-        33.23
-      ]
-    ],
-    "mid_oct_ref": [
-      67.0,
-      72.0
-    ]
-  },
-  "PRODUCER_ALL": {
-    "asof": "2026-11-27",
-    "src": "2026-11-30 RUN. LM_HG201 / AMS 2511 'National Daily Direct Hog Prior Day Report - Slaughtered Swine', read from the PRIMARY USDA AMS 'National Daily Hog and Pork Summary' printing 'Nov 30, 2026 ... Des Moines, Iowa Mon'. Total (all purchase types) carcass base price 57.02, average net 58.04, on 431,477 head. ARITHMETICALLY SELF-CONFIRMING: the printed purchase-type columns weight to the printed total exactly - (5,018 x 35.06 + 41,784 x 52.26 + 236,622 x 53.83 + 147,048 x 64.24) / 430,472 = 57.02. The 1,005-head gap between 430,472 and the printed 431,477 total is the Negotiated Formula column, which the document's own footnote says is 'included in total' and does not print separately. That tie-out is the second source: it means the base price and every head count in the table are mutually consistent, so a mis-parse of any one of them would have broken it. || WHICH SLAUGHTER DATE: asof is set to 2026-11-27. The document does NOT print a coverage date or day-of-week anywhere in or near this section - this was checked twice, explicitly. 2026-11-27 is taken from the report's own 'Prior Day' definition: published Monday 2026-11-30, the prior business day was Friday 2026-11-27 (2026-11-26 was Thanksgiving and did not trade). That is the same convention the previous run used and verified - its 2026-11-25 figure came from the report published Friday 2026-11-27, whose prior business day was Wednesday 2026-11-25. HEAD-COUNT SANITY CHECK, because 431,477 is far above the recent 240-253k prints and a wrong reading here would be the costly kind: it is consistent with a single full Friday, not an aggregate. The same document estimates the week ending 11/28/26 at 2,290,000 head with Monday 2026-11-23 at 484,000; three such days plus a zero Thanksgiving leaves roughly 826,000 for Friday and Saturday, and 431,477 is 88% of a ~490,000-head Friday, which is the normal producer-sold share. The recent 240-253k prints were themselves holiday-shortened days. || series: 'Nov 27' 57.02 appended. The 2026-11-20 and 2026-11-24 slaughter days remain absent - no run could reach them and they are not interpolated.",
-    "value": 57.02,
-    "net": 58.04,
-    "head": 431477,
-    "series": [
-      [
-        "Oct 23",
-        71.54
-      ],
-      [
-        "Nov 2",
-        66.91
-      ],
-      [
-        "Nov 3",
-        66.15
-      ],
-      [
-        "Nov 4",
-        66.24
-      ],
-      [
-        "Nov 5",
-        64.95
-      ],
-      [
-        "Nov 6",
-        64.54
-      ],
-      [
-        "Nov 9",
-        62.46
-      ],
-      [
-        "Nov 10",
-        62.41
-      ],
-      [
-        "Nov 16",
-        60.65
-      ],
-      [
-        "Nov 17",
-        61.12
-      ],
-      [
-        "Nov 18",
-        60.04
-      ],
-      [
-        "Nov 25",
-        57.67
-      ],
-      [
-        "Nov 27",
-        57.02
-      ]
-    ]
-  },
-  "PURCHASE_TYPES": {
-    "asof": "2026-11-27",
-    "src": "2026-11-30 RUN. LM_HG201 / AMS 2511 prior-day purchase-type table, from the PRIMARY USDA AMS 'National Daily Hog and Pork Summary' dated Nov 30, 2026; covering the 2026-11-27 slaughter (see PRODUCER_ALL src for why that date, and for the head-count sanity check). Columns as printed, NEG / OMF / SPMF / OPA / Total: head 5,018 / 41,784 / 236,622 / 147,048 / 431,477; carcass base 35.06 / 52.26 / 53.83 / 64.24 / 57.02; average net 33.27 / 54.56 / 54.50 / 65.37 / 58.04. The four printed columns weight to the printed 57.02 total exactly, which is the cross-check (see PRODUCER_ALL src). Negotiated Formula is included in the total and is not printed as its own column, so it is not shown as a row; it accounts for the 1,005-head difference between the four columns' 430,472 and the printed 431,477. Packer Owned is not present in this document. THIN-MARKET NOTE FOR THE READER: negotiated is 1.2% of producer-sold head (5,018 of 431,477) and prices 29 points under the Other-Purchase-Arrangement column.",
-    "rows": [
-      [
-        "Negotiated",
-        5018,
-        35.06,
-        "spot / cash"
-      ],
-      [
-        "Other market formula",
-        41784,
-        52.26,
-        "futures / options"
-      ],
-      [
-        "Swine or pork mkt formula",
-        236622,
-        53.83,
-        "cutout-linked"
-      ],
-      [
-        "Other purchase arrangement",
-        147048,
-        64.24,
-        "fixed / window"
-      ]
-    ]
-  },
-  "CUTOUT": {
-    "asof": "2026-11-30",
-    "src": "2026-11-30 RUN. LM_PK602 / AMS 2498 'NATIONAL DAILY PORK REPORT FOB PLANT', read from the PRIMARY USDA AMS 'National Daily Hog and Pork Summary' at ams.usda.gov/mnreports/lsddhps.pdf, whose printed header is 'Nov 30, 2026 ... Des Moines, Iowa Mon'. STALE-ENDPOINT CHECK PASSED: the mnreports cache served a document dated 2026-11-30, i.e. today, not an old snapshot; re-read twice with identical text. Cutout 67.58, change (-0.32), so the prior session printed 67.90. CROSS-CHECKED THREE WAYS: (1) the implied 67.90 prior equals the figure Reuters/CME published for Friday 2026-11-27 verbatim - 'The pork carcass cutout value rose 92 cents to $67.90 per cwt, USDA data showed' (ThePigSite wire dated 2026-11-30 covering Friday trade); (2) that 67.90 chains exactly off the 66.98 already held for 2026-11-25 (66.98 + 0.92 = 67.90); (3) the six primal changes weighted at the standard AMS cutout composition give roughly -0.55 against the printed -0.32, same sign and order of magnitude (the composition weights are approximate, so this is a sanity check, not a tie-out). The document carries no AM/PM label on the cutout section - the only time printed is 'as of 1:30 PM' on the plant-delivered hog section - so the AM/PM split is taken from the AMS 2498/LM_PK602 report code, as in prior runs. Loads: total 280.68 (pork cuts 249.28 Lds + trim/process 31.40 Lds). NO prior-day loads figure is printed in today's document, so loads_prior is set to null rather than carried forward from 2026-11-19; it is unused by the report code. Primal prior-day values are back-calculated from the printed change column (Loin +0.41, Butt -8.81, Picnic -1.37, Rib -4.20, Ham +1.31, Belly +3.31), not read directly. The Butt's -8.81 is large but is what the document prints. || Series back-filled this session with the two sessions no prior run could reach: 2026-11-27 67.90 and 2026-11-30 67.58. 2026-11-20 67.88, 2026-11-23 70.63, 2026-11-24 66.24 and 2026-11-25 66.98 were already held in CUTOUT_EXTRA by earlier runs and are unchanged; 2026-11-20 67.88 was independently re-confirmed this session by two sources (Reuters wire 'fell 78 cents on Friday to $67.88' and Barchart 'back down 78 cents in the Friday PM report, at $67.88'). CUTOUT['series'] is now the trailing ten points of CUTOUT_EXTRA.",
-    "value": 67.58,
-    "prior": 67.9,
-    "chg": -0.32,
-    "loads": 280.68,
-    "loads_prior": null,
-    "series": [
-      [
-        "Nov 16",
-        71.24
-      ],
-      [
-        "Nov 17",
-        68.44
-      ],
-      [
-        "Nov 18",
-        69.48
-      ],
-      [
-        "Nov 19",
-        68.66
-      ],
-      [
-        "Nov 20",
-        67.88
-      ],
-      [
-        "Nov 23",
-        70.63
-      ],
-      [
-        "Nov 24",
-        66.24
-      ],
-      [
-        "Nov 25",
-        66.98
-      ],
-      [
-        "Nov 27",
-        67.9
-      ],
-      [
-        "Nov 30",
-        67.58
-      ]
-    ],
-    "primals": [
-      [
-        "Loin",
-        66.99,
-        66.58
-      ],
-      [
-        "Butt",
-        89.53,
-        98.34
-      ],
-      [
-        "Picnic",
-        54.83,
-        56.2
-      ],
-      [
-        "Rib",
-        130.4,
-        134.6
-      ],
-      [
-        "Ham",
-        62.81,
-        61.5
-      ],
-      [
-        "Belly",
-        65.45,
-        62.14
-      ]
-    ]
-  },
-  "BYPRODUCT": {
-    "asof": "2026-10-23",
-    "src": "AMS2810",
-    "value": 5.01,
-    "chg": -0.09
-  },
-  "SOWS": {
-    "asof": "2026-10-19",
-    "src": "LM_HG234",
-    "classes": [
-      [
-        "300-399",
-        60.73,
-        365,
-        1067,
-        30.0,
-        73.75
-      ],
-      [
-        "400-449",
-        62.78,
-        421,
-        580,
-        30.0,
-        76.69
-      ],
-      [
-        "450-499",
-        68.27,
-        475,
-        308,
-        48.0,
-        76.69
-      ],
-      [
-        "500-549",
-        71.82,
-        526,
-        1886,
-        62.12,
-        76.69
-      ],
-      [
-        "550/up",
-        72.0,
-        588,
-        667,
-        48.0,
-        76.75
-      ]
-    ],
-    "total_head": 4508,
-    "canada_origin_head": 865
-  },
-  "FEEDER_PIGS": {
-    "asof": "2026-10-23",
-    "src": "AMS2810",
-    "rows": [
-      [
-        "SEW 10-12 lb",
-        38.06,
-        22.35,
-        26.01
-      ],
-      [
-        "Feeder pig 40 lb",
-        44.9,
-        null,
-        44.9
-      ]
-    ]
-  },
-  "FEED": {
-    "asof": "2026-11-20",
-    "src": "2026-11-30 RUN. BLOCK asof DELIBERATELY HELD AT 2026-11-20, which is the OLDER of the two components, so the freshness gate still flags this block. Dec 26 SOYBEAN MEAL could not be obtained for any session after 2026-11-20 and REMAINS 341.00 AS OF 2026-11-20: GX94's closing tables carry whole soybeans but no meal, and Pro Farmer's 2026-11-30 'After the Bell' quotes only MARCH meal ('March soybean meal fell $0.80 to $360.00'), not December. No December meal figure was found, so none was written and nothing was interpolated from the March contract. || Dec 26 CORN IS UPDATED to 4.405 for 2026-11-30 (-0.0625) with 4.4675 for 2026-11-27 (+0.07), both from the GX94 closing commodity tables bylined 'Nov 30, 2026 | 2:30 PM' ('CORN DEC 4.40 1/2 down 6 1/4') and 'Nov 27, 2026 | 2:19 PM' ('CORN DEC 4.46 3/4 up 7'). The two readings chain exactly to each other - Nov 30's implied prior of 4.4675 is Nov 27's printed 4.46 3/4 - and GX94's hog and cattle lines on the same two pages were confirmed to the tick against Reuters and Pro Farmer this session, which is why the source is trusted here. SINGLE-SOURCE CAVEAT: no second source carries Dec 26 corn. Pro Farmer's March corn move of -6 1/4 cents for 2026-11-30 matches GX94's Dec corn move exactly, which corroborates the DIRECTION AND SIZE of the day's move but not the price level. Note also that Dec 26 corn is at first notice and in delivery, so the model should move to March before long. || Because corn is 2026-11-30 and meal is 2026-11-20, each sub-dict now carries its own asof. The feed-cost model reads a 10-day-old meal price; that is the honest state of this block. iowa_cash_corn unchanged at 4.06 as of 2026-11-02. || PREVIOUS RUN's note, retained: Dec 26 corn 4.345 for 2026-11-20 was confirmed by Pro Farmer 'After the Bell' 2026-11-20 and the GX94 2026-11-20 table; Dec 26 meal 341.00 was single-sourced from that same Pro Farmer piece.",
-    "corn": {
-      "value": 4.405,
-      "prior": 4.4675,
-      "contract": "Dec 26",
-      "series": [
-        [
-          "Nov 2",
-          4.4825
-        ],
-        [
-          "Nov 3",
-          4.425
-        ],
-        [
-          "Nov 4",
-          4.4425
-        ],
-        [
-          "Nov 5",
-          4.4
-        ],
-        [
-          "Nov 6",
-          4.415
-        ],
-        [
-          "Nov 9",
-          4.3925
-        ],
-        [
-          "Nov 12",
-          4.425
-        ],
-        [
-          "Nov 13",
-          4.455
-        ],
-        [
-          "Nov 16",
-          4.4875
-        ],
-        [
-          "Nov 19",
-          4.39
-        ],
-        [
-          "Nov 20",
-          4.345
-        ],
-        [
-          "Nov 27",
-          4.4675
-        ],
-        [
-          "Nov 30",
-          4.405
-        ]
-      ],
-      "asof": "2026-11-30"
-    },
-    "sbm": {
-      "value": 341.0,
-      "prior": 332.3,
-      "contract": "Dec 26",
-      "series": [
-        [
-          "Nov 2",
-          319.6
-        ],
-        [
-          "Nov 3",
-          318.0
-        ],
-        [
-          "Nov 4",
-          318.6
-        ],
-        [
-          "Nov 5",
-          317.2
-        ],
-        [
-          "Nov 6",
-          319.2
-        ],
-        [
-          "Nov 9",
-          320.7
-        ],
-        [
-          "Nov 12",
-          325.4
-        ],
-        [
-          "Nov 13",
-          329.8
-        ],
-        [
-          "Nov 16",
-          334.6
-        ],
-        [
-          "Nov 19",
-          332.3
-        ],
-        [
-          "Nov 20",
-          341.0
-        ]
-      ],
-      "asof": "2026-11-20"
-    },
-    "iowa_cash_corn": {
-      "value": 4.06,
-      "asof": "2026-11-02"
-    },
-    "model": {
-      "corn_bu_per_head": 9.5,
-      "sbm_ton_per_head": 0.045,
-      "carcass_lb": 215
-    }
-  },
-  "SLAUGHTER": {
-    "asof": "2026-11-30",
-    "src": "2026-11-30 RUN. AMS 3208 / SJ_LS710 'DAILY HOG SLAUGHTER UNDER FIS', from the PRIMARY USDA AMS 'National Daily Hog and Pork Summary' dated Nov 30, 2026. Printed: Today (est) 498,000; Week Ago (est) 484,000; Year Ago (act) 484,671. || WEEK-TO-DATE IS DERIVED, NOT PRINTED. The document carries no WTD row - checked twice. Today is MONDAY, the first day of the USDA Mon-Sat slaughter week, so week-to-date is identically the day's figure: wtd_est 498,000, wtd_prior_week 484,000, wtd_year_ago 484,671. This is a definition, not an estimate, but it does mean the daily and WTD year-on-year figures that feed pi.py's supply block are the same number today (+2.75%) rather than two independent readings, so the supply block has less corroboration than on a mid-week run. || sat_est is LEFT AT 202,000 AND IS NOT CURRENT - it belongs to an earlier week. Today's document gives no Saturday estimate; the Saturday 2026-11-28 figure can only be backed out of the weekly total, which would be interpolation, so it was not done. || Weekly context printed in the same document: week ending 11/28/26 2,290,000 head (499.8 million lb), week ending 11/21/26 2,590,000 head (563.5 million lb); 2026 YTD 115,410,000 against 2025 YTD 116,144,000. The 11/21 figure of 2,590,000 is independently confirmed by Barchart's 'estimated by USDA at 2.59 million head' for that week. sched_peak unchanged.",
-    "today_est": 498000,
-    "sat_est": 202000,
-    "week_ago_est": 484000,
-    "year_ago_act": 484671,
-    "wtd_est": 498000,
-    "wtd_prior_week": 484000,
-    "wtd_year_ago": 484671,
-    "sched_peak": [
-      465110,
-      "2026-11-03"
-    ]
-  },
-  "CARCASS_WT": {
-    "asof": "2026-11-20",
-    "src": "LM_HG201 average carcass weights for the 2026-11-20 slaughter, from the National Daily Direct Prior Day Slaughtered Swine report released 2026-11-23. CONFIRMED by TWO INDEPENDENT RENDERINGS of that report, which agree to the hundredth on every producer purchase type: 220.41 negotiated, 221.42 other market formula, 221.56 swine/pork market formula, 222.54 other purchase arrangement, 221.88 combined producer-sold. The combined figure also reconciles ARITHMETICALLY: head-weighting the four types by the report's own head counts (6,228 / 31,737 / 171,282 / 107,061) gives 221.855 against the printed 221.88, and those head counts plus the 337 withheld negotiated-formula head sum to 316,645, exactly the printed producer-sold total. packer_owned 218.94 required adjudication: the two renderings SWAP the packer-owned and packer-sold labels (218.94 vs 222.89). The 218.94 assignment is used because it is the one that preserves the relationship in this file's own history - packer-owned ran 3.05 lb BELOW combined on 2026-11-17 (215.41 vs 218.46) and 2.94 lb below on 2026-11-20 (218.94 vs 221.88) - whereas 222.89 would put packer-owned above combined, inverting a spread that has been stable. 222.89 is independently accounted for as the packer-sold weight, which also carries the 56.10 packer-sold net. Weights rising into late November is seasonally normal and consistent with wire commentary on heavier weights adding supply. NOTE: the per-type BASE PRICES in this same report did NOT pass verification and were not written - see the NEGOTIATED and PRODUCER_ALL notes. || 2026-11-24 RUN: unchanged at 2026-11-20 and now INDEPENDENTLY RE-CONFIRMED. A third rendering of the 2026-11-23 release obtained this session reprints every per-type weight to the hundredth: 220.41 negotiated, 221.42 other market formula, 221.56 swine/pork market formula, 222.54 other purchase arrangement, 221.88 combined producer-sold, 222.89 packer-sold, 218.94 packer-owned - matching this block exactly, including the packer-owned/packer-sold assignment that required adjudication. Note the PRICES in that same rendering still fail the head-weighting test (see PRODUCER_ALL); the weights reconcile and the prices do not, which is why only the weights are carried.\n\n|| 2026-11-27 RUN: HELD AT 2026-11-20. The LM_HG201 rendering for the 2026-11-25 slaughter gives only three weights and none of them are the per-purchase-type series this block holds: producer-sold all types 220.34 lb (live 293.31), packer-sold 222.28 lb (live 293.30) and packer-owned 216.84 lb (live 286.11), with the prior slaughter day's average market hog at 219.00 lb carcass and an FFLI of 53.60 pct. The negotiated, SPMF, OMF and OPA weights are not published by that rendering at all. PI's supply block reads cw['negotiated'] minus cw['packer_owned'] as its backlog proxy, so writing only the packer-owned figure would change that spread using two different dates - the exact mislabelling this file exists to prevent. Held whole with its truthful 2026-11-20 date. For reference, if a later run obtains the per-type set, the all-types combined would move 221.88 -> 220.34 and packer-owned 218.94 -> 216.84, so the spread widens rather than narrows.",
-    "negotiated": 220.41,
-    "spmf": 221.56,
-    "omf": 221.42,
-    "opa": 222.54,
-    "combined": 221.88,
-    "packer_owned": 218.94
-  },
-  "INVENTORY": {
-    "asof": "2026-09-01",
-    "src": "HOGSPIGS",
-    "released": "2026-09-24",
-    "next_release": "late December 2026",
-    "rows": [
-      [
-        "All hogs & pigs",
-        74302,
-        75438,
-        -1.5
-      ],
-      [
-        "Kept for breeding",
-        5875,
-        5936,
-        -1.0
-      ],
-      [
-        "Market hogs",
-        68427,
-        69502,
-        -1.5
-      ]
-    ],
-    "weight_classes": [
-      [
-        "Under 50 lb",
-        21866,
-        22211,
-        -1.6,
-        "Jan-Feb 2027"
-      ],
-      [
-        "50-119 lb",
-        19976,
-        20283,
-        -1.5,
-        "Dec 26-Jan 27"
-      ],
-      [
-        "120-179 lb",
-        14142,
-        14358,
-        -1.5,
-        "Nov-Dec 2026"
-      ],
-      [
-        "180 lb +",
-        12443,
-        12650,
-        -1.6,
-        "Sep-mid Oct 2026"
-      ]
-    ],
-    "notes": "Smallest September breeding herd since 2013; fewest sows farrowing since 2002."
-  },
-  "COLD_STORAGE": {
-    "asof": "2026-10-31",
-    "src": "COLDSTOR || 2026-11-25 RUN: held at 2026-09-30. The OCTOBER figure was found and NOT written: the Barchart daily hog wire for the 2026-11-24 close reports \"406.1 million lbs of pork stocks at the end of October, 5.11% from the end of September, but still 7.98% above the same month last year\", which would give asof 2026-10-31, total_pork 406.1, mom_pct -5.11, yoy_pct +7.98 and an implied year-ago October of 376.1. It is single-sourced; its stated -5.11% does not quite reconcile against the 427.8 September figure held here (427.8 -> 406.1 is -5.07%), suggesting either a NASS revision to September or an unrounded base, which cannot be resolved from here; and the block's beef fields (beef, beef_mom, beef_yoy) were not quoted at all, so advancing asof would relabel three September beef figures as October. Recorded for a run that obtains the NASS Cold Storage release itself.\n\n|| 2026-11-27 RUN: ADVANCED from 2026-09-30 to 2026-10-31 and this block is now FRESH. Read from the PRIMARY NASS document: Cold Storage (November 2026), ISSN 1948-903X, 'Released November 24, 2026', at esmis.nal.usda.gov/sites/default/release-files/796164/cost1126.pdf. Table columns Oct 31 2026 | Sep 30 2026 | Oct 31 2025, in 1,000 lb: total frozen pork 406,106 | 427,977 | 376,097; pork bellies 20,938 | 20,730 | 15,676; hams total 128,269 | 160,556 | 101,801 (bone-in 68,185, boneless 60,084); total frozen beef 420,851 | 400,452 | 414,544; total frozen red meat 844,939 | 846,621 | 811,739. The document's own printed percentages (Oct 2026 as pct of year-ago / of month-ago) are pork 108/95, beef 102/105, red meat 104/100, bellies 134/101, and its highlights read 'Frozen pork supplies were down 5 percent from the previous month but up 8 percent from last year' and 'Stocks of pork bellies were up 1 percent from last month and up 34 percent from last year'. mom_pct -5.11 and yoy_pct +7.98 are computed from the table to two decimals. INDEPENDENTLY CORROBORATED TO THE SECOND DECIMAL by the Barchart daily hog wires for the 2026-11-24 and 2026-11-25 closes, which both state pork stocks of 406.1 million lb at the end of October, '5.11% below end of September' and '7.98% above the same month last year' - two unrelated publishers, and the percentages match the primary table exactly. series_2026 Sep revised 427.8 -> 428.0 and series_2025_derived Sep 2025 revised 392.5 -> 393.3 because the primary documents read this session print 427,977 and 393,319 for those month-ends; Oct 2025 376.1 is from the Nov document's year-ago column. bellies_jul (35.9) is left untouched - it is unused by report.py and charts.py - and the Oct 31 belly figure is recorded as bellies_oct.",
-    "released": "2026-11-24",
-    "next_release": "approx. 2026-12-22 (Nov 30 stocks)",
-    "total_pork": 406.1,
-    "mom_pct": -5.11,
-    "yoy_pct": 7.98,
-    "beef": 420.9,
-    "beef_mom": 5.09,
-    "beef_yoy": 1.52,
-    "series_2026": [
-      [
-        "Jun",
-        455.0
-      ],
-      [
-        "Jul",
-        439.4
-      ],
-      [
-        "Aug",
-        436.3
-      ],
-      [
-        "Sep",
-        428.0
-      ],
-      [
-        "Oct",
-        406.1
-      ]
-    ],
-    "series_2025_derived": [
-      [
-        "Jun",
-        null
-      ],
-      [
-        "Jul",
-        404.6
-      ],
-      [
-        "Aug",
-        389.6
-      ],
-      [
-        "Sep",
-        393.3
-      ],
-      [
-        "Oct",
-        376.1
-      ]
-    ],
-    "bellies_jul": 35.9,
-    "bellies_oct": 20.9
-  },
-  "EXPORTS": {
-    "asof": "2026-11-12",
-    "src": "USDA FAS Weekly Export Sales, Weekly Highlights report, read direct from apps.fas.usda.gov. The document states it covers the period 2026-10-30 to 2026-11-05 and its daily-reporting table is 'For Period Ending November 5, 2026', so asof is the 2026-11-05 week ending - NOT today. Primary-source single read; no second source was reachable. This replaces a block whose asof was the unparseable string 'mid-October 2026', which the freshness gate was scoring as MISSING. A newer FAS release covering the week ending 2026-11-12 may exist; its page could not be fetched this session, so the verified 2026-11-05 figures are used and the gate still flags the block as stale. Percentage changes are as FAS prints them, rounded to whole numbers.\n\n|| 2026-11-27 RUN: ADVANCED from the week ending 2026-11-05 to the week ending 2026-11-12. STILL STALE (age 15d against a 12d limit) but seven days fresher and, unlike the figures it replaces, read from the PRIMARY document: the USDA FAS Weekly Export Sales Highlights at apps.fas.usda.gov/esrqs/StaticReports/WeeklyHighlightsReport.pdf, whose printed period is 'November 6-12, 2026' and whose footer reads 'For Period Ending November 12, 2026'. Quoted: 'Pork: Net sales of 32,100 MT for 2026 were down 19 percent from the previous week and 18 percent from the prior 4-week average.' and 'Exports of 34,200 MT were down 6 percent from the previous week and 4 percent from the prior 4-week average.' Destinations are the document's own top five for each. NOTE THE SIGN CONVENTION: the wow and 4-week fields are now NEGATIVE because the document states declines; the values they replace were positive. PI's demand block reads net_sales_vs_4wk_pct and shipments_vs_4wk_pct directly, so this materially lowers the demand score - correctly, because pork export bookings fell 18 pct below their 4-week average in that week. WHY NOT FRESHER: this FAS endpoint is serving a file one to two weeks behind (the Nov 13-19 week would normally have released 2026-11-25 or 11-26, and 2026-11-26 was Thanksgiving). A single-source primary FAS document is the authority for this series, so no second rendering was required; the two aggregator figures seen this session were both unusable and are recorded so they are not mistaken for this series later - SwineWeb's 42,278 MT net sales / 37,637 MT shipments piece is dated 2026-10-30 and names no reporting week, and IndexBox's 794.45 figure for the week ending 2026-11-20 is AMS LM_PK640 EXPORT LOADS of 40,000 lb each, a different series in different units that must never be mixed into these metric-tonne fields.",
-    "net_sales_mt": 32100,
-    "net_sales_wow_pct": -19,
-    "net_sales_vs_4wk_pct": -18,
-    "shipments_mt": 34200,
-    "shipments_wow_pct": -6,
-    "shipments_vs_4wk_pct": -4,
-    "net_sales_by_dest": [
-      [
-        "Mexico",
-        16000
-      ],
-      [
-        "South Korea",
-        4700
-      ],
-      [
-        "Colombia",
-        3000
-      ],
-      [
-        "Japan",
-        2800
-      ],
-      [
-        "Dominican Republic",
-        1300
-      ]
-    ],
-    "shipments_by_dest": [
-      [
-        "Mexico",
-        16400
-      ],
-      [
-        "South Korea",
-        4000
-      ],
-      [
-        "Japan",
-        3400
-      ],
-      [
-        "China",
-        2900
-      ],
-      [
-        "Colombia",
-        1700
-      ]
-    ],
-    "share_of_production_pct": "25-30"
-  },
-  "COT": {
-    "asof": "2026-11-10",
-    "src": "CFTC. || 2026-11-23 RUN: the 2026-11-17 positions (released 2026-11-20) are now CONFIRMED BY TWO INDEPENDENT SOURCES for the futures-and-options COMBINED series: managed money net short 52,250 contracts, 1,166 more short on the week; commercials (producer/merchant/processor/user) net short 19,513, 375 more short on the week, with gross long 67.7K and short 87.3K; total open interest 481,665, down 192 on the week, 385 traders. Ag Optimus gives the exact figures and Farmbucks independently gives the rounded equivalents (-52.3K, 'sold 1.2K on the week', -19.5K net with -375 w/w, 482K OI down 192); they agree. The managed-money net short is described as the largest in the futures-and-options combined series since it begins in June 2006, and as the fourth consecutive record. DESPITE that confirmation the block is NOT advanced and keeps its 2026-11-10 asof. The reason: mm_long, mm_short and mm_net in this block are the FUTURES-ONLY managed money figures, and mm_net is what feeds the PI positioning input and the headline 'Fund net short' card. Neither source publishes the futures-only gross long/short components - both report the combined series only, and the CFTC endpoints themselves were serving a cached release dated 10/20/26. Setting asof to 2026-11-17 while mm_long/mm_short/mm_net still held 2026-11-10 values would label a carried-forward number as current in the one field that drives PI. Old values and OLD asof kept for the gate to grade. next_release for the 2026-11-24 positions is Monday 2026-11-30 15:30 ET, holiday-delayed.\n\n|| 2026-11-27 RUN: HELD AT 2026-11-10 for the futures-only fields PI actually reads, despite a newer report being available, and this is the one block where the newer data could not be put to use. THE 2026-11-17 REPORT (released 2026-11-20) WAS OBTAINED AND IS WELL CONFIRMED on a FUTURES-AND-OPTIONS basis: managed money net short 52,250 contracts, a build of 1,166 on the week, stated independently by Ag Optimus's COT report published 2026-11-23, by the Barchart wire for the 2026-11-20 close ('taking their record net short another 1,166 contracts higher to 52,250 contracts') and by Price Group's 2026-11-25 report; and 51,084 + 1,166 = 52,250 chains EXACTLY onto the futopt_net_reported already held here. Commercials net short 19,513 (a build of 375) and futures-and-options open interest 481,665 come from the same Ag Optimus table, and it calls this the fourth straight record in the series that begins June 2006. SEPARATELY, the LEGACY futures-only non-commercial figures for 2026-11-17 were obtained from finzdata: long 97,384, short 180,260, net -82,876, open interest 320,066, a build of 1,269 on the week. That source VALIDATES TWICE on overlap - its 2026-11-10 non-commercial net of -81,607 matches this file's large_spec_net exactly, and its 2026-10-20 net of -76,730 matches the official CFTC futures-only release fetched direct from cftc.gov this session. WHY NOTHING WAS WRITTEN ANYWAY: this block's primary fields mm_long, mm_short and mm_net are DISAGGREGATED MANAGED MONEY, FUTURES ONLY, and PI's positioning block reads COT['mm_net']. Managed money is not the same category as legacy non-commercial, so -82,876 cannot be written into mm_net, and no source reachable this session published disaggregated futures-only managed money for 11-17: cftc.gov/dea/futures/deacmesf.htm is STILL serving the 10/20/26 report (the same cached-file problem the 2026-11-20 run hit) and carries only the legacy format in any case. Writing the futures-and-options fields alone while mm_* stayed at 11-10 would put two different weeks under one asof. THE HANDOFF: a run that reaches the CFTC disaggregated futures-only file for 2026-11-17 can write mm_long/mm_short/mm_net and set asof 2026-11-17, and the rest of the week's figures are already recorded here - large_spec_net -82,876, futopt_net_reported -52,250, futopt_wow -1,166, futures OI 320,066, futures-and-options OI 481,665, commercials -19,513. Note the 2026-11-24 report would normally have released 2026-11-27 at 15:30 ET, after this run's send time, so 11-17 was the newest week available either way.",
-    "released": "2026-11-16",
-    "next_release": "2026-11-20",
-    "mm_long": 77046,
-    "mm_short": 139282,
-    "mm_net": -62236,
-    "mm_net_prior": -59072,
-    "large_spec_net": -81607,
-    "futopt_net_reported": -51084,
-    "futopt_wow": -592,
-    "cme_index": 63.93,
-    "cme_index_asof": "2026-11-03",
-    "contract_lb": 40000,
-    "pct_rank_note": "Managed money net short (futures only) widened to 62,236 contracts from 59,072, a fifth straight weekly build and the largest in the disaggregated series. On a futures-and-options basis the net short is 51,084, which one COT analysis calls the largest since the series began in June 2006. Futures open interest 311,751; futures-and-options open interest 481,857, up 4,754 on the week. Release was pushed from Friday 2026-11-13 to Monday 2026-11-16 by a federal holiday. cme_index below is still the 2026-11-03 reading and carries its own date. || 2026-11-20: positions here are still the 2026-11-10 reading. The 2026-11-17 report released today could not be obtained (CFTC served a cached 10/20/26 file)."
-  },
-  "FUTURES": {
-    "asof": "2026-11-30",
-    "src": "2026-11-30 RUN. 2026-11-30 CME settlements. DEC 26 52.725 (+1.750) and FEB 27 57.625 (+1.625) are CONFIRMED BY THREE INDEPENDENT ROUTES with an exact tick-valid chain. (1) Pro Farmer 'After the Bell' bylined 'November 30, 2026 02:02 PM' prints the February figure to full precision: 'February lean hog futures rose $1.625 to $57.625'. (2) The GX94 closing commodity table bylined 'Nov 30, 2026 | 2:30 PM' (after the 13:05 CT close) prints 'LEAN HOGS DEC 52.72 up 1.75' and 'LEAN HOGS FEB 57.62 up 1.62' - GX94 TRUNCATES to 2dp, a behaviour this file has documented twice before, and 52.72/57.62/1.62 are the truncations of 52.725/57.625/1.625. GX94's truncation is independently demonstrated on the same page by 'LIVE CATTLE FEB 227.10 down 1.02' against Pro Farmer's 'February live cattle fell $1.025 to $227.10'. (3) Farmbucks' HE chain, stamped 'Nov 30, 1:04 PM UTC-6', ROUNDS to 2dp: Dec 52.73 +1.75 +3.43%, Feb 57.63 +1.63 +2.90%, Apr 66.15 +2.13 +3.32%. TICK VALIDITY: 52.725/0.025=2109, 57.625/0.025=2305, 66.150/0.025=2646, 1.750/0.025=70, 1.625/0.025=65, 2.125/0.025=85 - all whole ticks, whereas the literal 52.72, 57.62 and 1.62 are not. The three sources' percentages reconcile exactly against the 2026-11-27 settlements below: 1.750/50.975=3.433%, 1.625/56.000=2.902%, 2.125/64.025=3.319%, matching Farmbucks' printed 3.43/2.90/3.32 to the hundredth. || 2026-11-27 (half session after Thanksgiving; 2026-11-26 did not trade): DEC 50.975 (+1.050) from GX94 'LEAN HOGS DEC 50.97 up 1.05' - 50.975 is the only tick-valid value consistent with both printings (50.975/0.025=2039; the literal 50.97 is 2038.8) and it chains exactly off the 49.925 held for 2026-11-25. FEB 56.000 (+0.575) is TRIPLE-SOURCED: Reuters/CME via ThePigSite ('Most-active February hogs settled 0.575 cent higher at 56 cents per pound'), GX94 ('FEB 56.00 up 0.57') and Farmbucks' 'Prev. settlement 56.00' for HEG27; 55.425 + 0.575 = 56.000 exactly. APR 27 64.025 for 2026-11-27 is marked DERIVED=TRUE: it is back-calculated from Farmbucks' Apr change (66.150 - 2.125), not read anywhere directly. It happens to equal the 64.025 held for 2026-11-23, which is coincidence, not a carry-forward. || SINGLE-SOURCE CAVEAT: the April contract and the May-Dec 27 tail of the 2026-11-30 curve rest on Farmbucks alone - GX94 and Pro Farmer quote only Dec and Feb. Farmbucks' Dec and Feb agreed exactly with two independent sources on the same page-load, and its stamp is 1:04 PM CT, one minute before the close, with the page also marked 'Market closed', so these are read as closing levels; the deferred months should still be treated as one-source. Curve tail reconstructed to the tick from Farmbucks' rounded prints: May 73.125 (printed 73.13, +1.85), Jun 82.325 (82.33, +1.78), Jul 85.350 (85.35, +1.53), Aug 86.700 (86.70, +1.28), Oct 74.825 (74.83, +0.83), Dec 27 67.700 (67.70, +0.60) - each the unique whole-tick value behind the printed 2dp figure. || REJECTED SOURCE, LOGGED SO A LATER RUN DOES NOT FALL FOR IT: nationalhogfarmer.com's Barchart-fed lean hog quote table is an UNDATED CACHED SNAPSHOT. It served Dec 55.875 +2.35, Feb 60.825 +2.125, Apr 66.825 +0.325 - which are exactly this file's 2026-11-09 curve values. It is roughly three weeks stale and must not be used. investing.com's lean hog historical table was also checked and stops at 2026-10-09 (front-month continuous, and spliced - do not use). brownfieldagnews.com, agmarkllc.com, westerngrainmarketing.com and barchart.com story pages all refused or returned empty bodies this session; cmegroup.com needed an interactive approval that an unattended run cannot give. || perf['Dec 26']: 1d +3.43 is the printed figure. 1w +0.24 is against the fifth prior business day, 2026-11-20 52.600 (the same convention the previous run used: its -2.78 was 49.925 against 2026-11-18 51.350). ytd -35.71 and 1y -31.57 are REBASED, not newly sourced - they recompute 52.725 against the same reference levels implied by the figures this file already held (49.925 at -39.13% ytd implies a 82.012 base; at -35.20% 1y implies 77.045). The reference levels themselves have not been re-verified this session. || NO SPLICING: each contract keeps its own history. front_continuous_oct_contract is left frozen and unused, as before. || dec26 now holds 26 sessions, feb27 22, apr27 18.",
-    "contracts": [
-      "Dec 26 (HEZ26)",
-      "Feb 27 (HEG27)",
-      "Apr 27 (HEJ27)"
-    ],
-    "front_weight": [
-      0.6,
-      0.25,
-      0.15
-    ],
-    "latest": {
-      "Dec 26": {
-        "px": 52.725,
-        "chg": 1.75,
-        "pct": 3.43
-      },
-      "Feb 27": {
-        "px": 57.625,
-        "chg": 1.625,
-        "pct": 2.9
-      },
-      "Apr 27": {
-        "px": 66.15,
-        "chg": 2.125,
-        "pct": 3.32
-      }
-    },
-    "curve": {
-      "2026-10-23": {
-        "Dec 26": 65.575,
-        "Feb 27": 67.625,
-        "Apr 27": 72.675,
-        "May 27": 78.575,
-        "Jun 27": 87.7,
-        "Jul 27": 90.3,
-        "Aug 27": 90.625,
-        "Oct 27": 78.075,
-        "Dec 27": 71.75
-      },
-      "2026-11-04": {
-        "Dec 26": 57.55,
-        "Feb 27": 62.3,
-        "Apr 27": 68.33,
-        "May 27": 74.95,
-        "Jun 27": 83.93,
-        "Jul 27": 87.15,
-        "Aug 27": 88.1,
-        "Oct 27": 77.35,
-        "Dec 27": 70.95
-      },
-      "2026-11-05": {
-        "Dec 26": 55.1,
-        "Feb 27": 60.18,
-        "Apr 27": 67.13,
-        "May 27": 73.98,
-        "Jun 27": 83.05
-      },
-      "2026-11-06": {
-        "Dec 26": 53.525,
-        "Feb 27": 58.7,
-        "Apr 27": 66.5,
-        "May 27": 73.93,
-        "Jun 27": 82.85,
-        "Jul 27": 85.93,
-        "Aug 27": 86.78,
-        "Oct 27": 76.28,
-        "Dec 27": 69.83
-      },
-      "2026-11-09": {
-        "Dec 26": 55.875,
-        "Feb 27": 60.825,
-        "Apr 27": 66.825,
-        "May 27": 73.225,
-        "Jun 27": 82.025,
-        "Jul 27": 85.075,
-        "Aug 27": 86.1,
-        "Oct 27": 75.575,
-        "Dec 27": 69.45
-      },
-      "2026-11-10": {
-        "Dec 26": 55.8,
-        "Feb 27": 60.75,
-        "Apr 27": 66.9,
-        "May 27": 73.575,
-        "Jun 27": 82.225,
-        "Jul 27": 85.175,
-        "Aug 27": 86.0,
-        "Oct 27": 74.95,
-        "Dec 27": 68.425
-      },
-      "2026-11-11": {
-        "Dec 26": 56.025,
-        "Feb 27": 60.525,
-        "Apr 27": 66.475,
-        "May 27": 73.075,
-        "Jun 27": 81.925,
-        "Jul 27": 84.9,
-        "Aug 27": 85.8,
-        "Oct 27": 74.875,
-        "Dec 27": 68.525
-      },
-      "2026-11-12": {
-        "Dec 26": 55.15,
-        "Feb 27": 61.0,
-        "Apr 27": 66.825,
-        "May 27": 72.925,
-        "Jun 27": 81.8,
-        "Jul 27": 84.625,
-        "Aug 27": 85.575,
-        "Oct 27": 74.75,
-        "Dec 27": 68.375
-      },
-      "2026-11-13": {
-        "Dec 26": 55.45,
-        "Feb 27": 61.375,
-        "Apr 27": 68.5,
-        "May 27": 74.875,
-        "Jun 27": 84.2,
-        "Jul 27": 86.675,
-        "Aug 27": 87.525,
-        "Oct 27": 76.325,
-        "Dec 27": 69.775
-      },
-      "2026-11-16": {
-        "Dec 26": 55.35,
-        "Feb 27": 60.675,
-        "Apr 27": 67.975,
-        "May 27": 74.675,
-        "Jun 27": 84.0,
-        "Jul 27": 86.825,
-        "Aug 27": 87.85,
-        "Oct 27": 76.525,
-        "Dec 27": 69.975
-      },
-      "2026-11-17": {
-        "Dec 26": 53.1,
-        "Feb 27": 58.325,
-        "Apr 27": 65.525,
-        "May 27": 72.1,
-        "Jun 27": 81.425,
-        "Jul 27": 84.55,
-        "Aug 27": 85.675,
-        "Oct 27": 74.45,
-        "Dec 27": 67.95
-      },
-      "2026-11-20": {
-        "Dec 26": 52.6,
-        "Feb 27": 56.975,
-        "Apr 27": 64.675,
-        "May 27": 72.1,
-        "Jun 27": 81.225,
-        "Jul 27": 84.4,
-        "Aug 27": 85.675,
-        "Oct 27": 73.875,
-        "Dec 27": 66.95
-      },
-      "2026-11-23": {
-        "Dec 26": 52.45,
-        "Feb 27": 57.275,
-        "Apr 27": 64.025,
-        "May 27": 71.475,
-        "Jun 27": 80.375,
-        "Jul 27": 83.525,
-        "Aug 27": 85.0,
-        "Oct 27": 73.15,
-        "Dec 27": 66.0
-      },
-      "2026-11-24": {
-        "Dec 26": 51.8,
-        "Feb 27": 56.425,
-        "Apr 27": 63.85,
-        "May 27": 71.125,
-        "Jun 27": 80.2,
-        "Jul 27": 83.575,
-        "Aug 27": 85.175,
-        "Oct 27": 73.375,
-        "Dec 27": 66.35
-      },
-      "2026-11-25": {
-        "Dec 26": 49.925,
-        "Feb 27": 55.425
-      },
-      "2026-11-27": {
-        "Dec 26": 50.975,
-        "Feb 27": 56.0,
-        "Apr 27": 64.025
-      },
-      "2026-11-30": {
-        "Dec 26": 52.725,
-        "Feb 27": 57.625,
-        "Apr 27": 66.15,
-        "May 27": 73.125,
-        "Jun 27": 82.325,
-        "Jul 27": 85.35,
-        "Aug 27": 86.7,
-        "Oct 27": 74.825,
-        "Dec 27": 67.7
-      }
-    },
-    "dec26": [
-      [
-        "2026-09-30",
-        69.43,
-        true
-      ],
-      [
-        "2026-10-09",
-        67.825,
-        false
-      ],
-      [
-        "2026-10-12",
-        68.375,
-        true
-      ],
-      [
-        "2026-10-13",
-        68.025,
-        false
-      ],
-      [
-        "2026-10-23",
-        65.575,
-        false
-      ],
-      [
-        "2026-10-28",
-        58.6,
-        true
-      ],
-      [
-        "2026-10-29",
-        59.825,
-        false
-      ],
-      [
-        "2026-11-03",
-        58.6,
-        true
-      ],
-      [
-        "2026-11-04",
-        57.55,
-        false
-      ],
-      [
-        "2026-11-05",
-        55.1,
-        false
-      ],
-      [
-        "2026-11-06",
-        53.525,
-        false
-      ],
-      [
-        "2026-11-09",
-        55.875,
-        false
-      ],
-      [
-        "2026-11-10",
-        55.8,
-        false
-      ],
-      [
-        "2026-11-11",
-        56.025,
-        false
-      ],
-      [
-        "2026-11-12",
-        55.15,
-        false
-      ],
-      [
-        "2026-11-13",
-        55.45,
-        false
-      ],
-      [
-        "2026-11-16",
-        55.35,
-        false
-      ],
-      [
-        "2026-11-17",
-        53.1,
-        false
-      ],
-      [
-        "2026-11-18",
-        51.35,
-        false
-      ],
-      [
-        "2026-11-19",
-        52.425,
-        false
-      ],
-      [
-        "2026-11-20",
-        52.6,
-        false
-      ],
-      [
-        "2026-11-23",
-        52.45,
-        false
-      ],
-      [
-        "2026-11-24",
-        51.8,
-        false
-      ],
-      [
-        "2026-11-25",
-        49.925,
-        false
-      ],
-      [
-        "2026-11-27",
-        50.975,
-        false
-      ],
-      [
-        "2026-11-30",
-        52.725,
-        false
-      ]
-    ],
-    "feb27": [
-      [
-        "2026-10-09",
-        69.25,
-        false
-      ],
-      [
-        "2026-10-23",
-        67.625,
-        false
-      ],
-      [
-        "2026-10-29",
-        64.725,
-        false
-      ],
-      [
-        "2026-11-03",
-        63.53,
-        true
-      ],
-      [
-        "2026-11-04",
-        62.3,
-        false
-      ],
-      [
-        "2026-11-05",
-        60.18,
-        false
-      ],
-      [
-        "2026-11-06",
-        58.7,
-        false
-      ],
-      [
-        "2026-11-09",
-        60.825,
-        false
-      ],
-      [
-        "2026-11-10",
-        60.75,
-        false
-      ],
-      [
-        "2026-11-11",
-        60.525,
-        false
-      ],
-      [
-        "2026-11-12",
-        61.0,
-        false
-      ],
-      [
-        "2026-11-13",
-        61.375,
-        false
-      ],
-      [
-        "2026-11-16",
-        60.675,
-        false
-      ],
-      [
-        "2026-11-17",
-        58.325,
-        false
-      ],
-      [
-        "2026-11-18",
-        57.15,
-        false
-      ],
-      [
-        "2026-11-19",
-        58.05,
-        false
-      ],
-      [
-        "2026-11-20",
-        56.975,
-        false
-      ],
-      [
-        "2026-11-23",
-        57.275,
-        false
-      ],
-      [
-        "2026-11-24",
-        56.425,
-        false
-      ],
-      [
-        "2026-11-25",
-        55.425,
-        false
-      ],
-      [
-        "2026-11-27",
-        56.0,
-        false
-      ],
-      [
-        "2026-11-30",
-        57.625,
-        false
-      ]
-    ],
-    "apr27": [
-      [
-        "2026-10-23",
-        72.675,
-        false
-      ],
-      [
-        "2026-11-03",
-        69.38,
-        true
-      ],
-      [
-        "2026-11-04",
-        68.33,
-        false
-      ],
-      [
-        "2026-11-05",
-        67.13,
-        false
-      ],
-      [
-        "2026-11-06",
-        66.5,
-        false
-      ],
-      [
-        "2026-11-09",
-        66.825,
-        false
-      ],
-      [
-        "2026-11-10",
-        66.9,
-        false
-      ],
-      [
-        "2026-11-11",
-        66.475,
-        false
-      ],
-      [
-        "2026-11-12",
-        66.825,
-        false
-      ],
-      [
-        "2026-11-13",
-        68.5,
-        false
-      ],
-      [
-        "2026-11-16",
-        67.975,
-        false
-      ],
-      [
-        "2026-11-17",
-        65.525,
-        false
-      ],
-      [
-        "2026-11-18",
-        65.15,
-        false
-      ],
-      [
-        "2026-11-20",
-        64.675,
-        false
-      ],
-      [
-        "2026-11-23",
-        64.025,
-        false
-      ],
-      [
-        "2026-11-24",
-        63.85,
-        false
-      ],
-      [
-        "2026-11-27",
-        64.025,
-        true
-      ],
-      [
-        "2026-11-30",
-        66.15,
-        false
-      ]
-    ],
-    "front_continuous_oct_contract": [
-      [
-        "2026-09-10",
-        83.15
-      ],
-      [
-        "2026-09-11",
-        81.53
-      ],
-      [
-        "2026-09-14",
-        79.6
-      ],
-      [
-        "2026-09-15",
-        79.07
-      ],
-      [
-        "2026-09-16",
-        78.68
-      ],
-      [
-        "2026-09-17",
-        78.9
-      ],
-      [
-        "2026-09-18",
-        78.1
-      ],
-      [
-        "2026-09-21",
-        78.15
-      ],
-      [
-        "2026-09-22",
-        79.28
-      ],
-      [
-        "2026-09-23",
-        79.88
-      ],
-      [
-        "2026-09-24",
-        79.2
-      ],
-      [
-        "2026-09-25",
-        78.22
-      ],
-      [
-        "2026-09-28",
-        78.25
-      ],
-      [
-        "2026-09-29",
-        79.38
-      ],
-      [
-        "2026-09-30",
-        78.72
-      ],
-      [
-        "2026-10-01",
-        77.5
-      ],
-      [
-        "2026-10-02",
-        77.88
-      ],
-      [
-        "2026-10-05",
-        77.85
-      ],
-      [
-        "2026-10-06",
-        77.93
-      ],
-      [
-        "2026-10-07",
-        76.93
-      ],
-      [
-        "2026-10-08",
-        75.82
-      ],
-      [
-        "2026-10-09",
-        75.05
-      ]
-    ],
-    "perf": {
-      "Dec 26": {
-        "1d": 3.43,
-        "1w": 0.24,
-        "ytd": -35.71,
-        "1y": -31.57
-      }
-    },
-    "min_sessions": {
-      "rsi14": 30,
-      "macd": 60
-    }
-  },
-  "LH_INDEX": {
-    "src": "CME || 2026-11-24 RUN: held at 2026-11-18 (56.32). No newer index value published to any reachable source. One consistency check was available and PASSES: the CME wire published 2026-11-19 quotes the index \"last quoted at 56.86 cents per pound, its lowest value since August 2020\", which is exactly the 2026-11-16 value held in this series and confirms the two-business-day publication lag that this block's convention assumes. || 2026-11-25 RUN: held at 2026-11-18 (56.32). A NEWER value was found and NOT written: the Barchart daily hog wire for the 2026-11-24 close states \"The CME Lean Hog Index was down 46 cents on November 20 at $55.31\". It is plausible and continues the decline this series already shows (56.86 on 11-16, 56.32 on 11-18), and it implies a 2026-11-19 value of 55.77 that was never published anywhere reachable. It is NOT written because it is SINGLE-SOURCED and, unlike the 56.32 now held, it comes with NO independent arithmetic check - the 56.32 was admitted on a single source only because it reconciled EXACTLY against two separately verified figures (56.32 - 52.60 = the published 3.72 basis over December, and 57.73 - 55.35 = the published 2.38 basis for 11-16). No published basis figure exists to test 55.31 against, so it does not meet the bar the held value met. LH_INDEX['latest'] feeds PI's cash block directly, so admitting it would move the indicator on one unchecked number. || A CONFLICTING FIGURE WAS ALSO SEEN AND REJECTED: Price Group's weekly ag report published 2026-11-25 states \"The CME Lean Hog Index was down another $2.46 this week at $58.78 as of November 18\". That contradicts the 56.32 held here for the same date. It is judged WRONG and the held value is kept: 58.78 is exactly this series' own 2026-11-11 value, i.e. the publisher appears to be a week behind on this field, its implied prior of 61.24 appears nowhere in the series, and its COT field is likewise a week stale (positions \"week ending 11/17\" in a 2026-11-25 piece). Its cutout field, by contrast, is internally correct for the week ending 11-20 (down 1.67 to 67.88, chaining off the 69.55 held for 11-13), so the piece is not wholly unreliable - only its index date is. Per RUNBOOK, two sources disagreeing materially means the figure stays unverified and the gate flags it.\n\n|| 2026-11-27 RUN: ADVANCED from 2026-11-18 (56.32) to 2026-11-23 (55.02); 2026-11-20 (55.31) appended with it. This block is now FRESH. The 2026-11-25 run held 55.31 out as single-sourced with no arithmetic check. What changed this session: (1) THE ANCHOR IS NOW TRIPLE-CONFIRMED. The 56.32 for 2026-11-18 is stated by the Barchart wire for the 2026-11-20 close ('The CME Lean Hog Index was down 27 cents on November 18 at $56.32') AND by Ag Optimus's COT report published 2026-11-23 ('The CME Lean Hog Index was $56.32 for Nov. 18'), on top of the two basis reconciliations already recorded above. (2) THE TWO NEW POINTS CHAIN EXACTLY ACROSS TWO SEPARATE PUBLICATION DAYS. The Barchart wire for the 2026-11-24 close states 'The CME Lean Hog Index was down 46 cents on November 20 at $55.31'; the Barchart wire for the 2026-11-25 close states 'The CME Lean Hog Index was down 29 cents on November 23 at $55.02'. 55.31 - 0.29 = 55.02 exactly, so each wire's stated level and stated change reproduce the other's level. A mis-parse would have to recur self-consistently on two different days AND land on a value continuing the independently confirmed 56.32. (3) These are PROSE figures in a narrative wire, not a parsed AMS table, so the column-summing failure mode RUNBOOK warns about does not apply; and the 2026-11-25 run re-confirmed three of this file's PM cutout values from the same Barchart wire series 'all three matching to the cent'. (4) Direction and magnitude agree with every other cash series this session - cutout 68.66 -> 66.98 and producer base 60.04 -> 57.67 over the same span. LIMITATION, STATED PLAINLY: this remains ONE publisher. There is no published basis figure for 11-20 or 11-23 to test against, so this is weaker than the 56.32 admission, which reconciled against two separately verified figures. It is written because LH_INDEX['latest'] feeds PI's cash block and a 9-day-old index was distorting the basis component more than the residual parse risk on a two-day self-consistent chain. REJECTED AGAIN THIS SESSION: Price Group's Ag Marketing Report of 2026-11-25 repeats 'The CME Lean Hog Index was down another $2.46 this week at $58.78 as of November 18'. 58.78 is this series' own 2026-11-11 value, i.e. the same one-week publication lag the 2026-11-25 run diagnosed. It is wrong and is not used. Implied but NOT written: a 2026-11-19 value of about 55.77 (56.32 -> 55.31 is -1.01 while the 11-20 change is stated as -0.46); no source publishes 11-19, so no point was invented for it and the series simply skips that date.",
-    "points": [
-      [
-        "2026-10-07",
-        78.41
-      ],
-      [
-        "2026-10-28",
-        67.3
-      ],
-      [
-        "2026-10-29",
-        68.3
-      ],
-      [
-        "2026-11-02",
-        64.99
-      ],
-      [
-        "2026-11-03",
-        63.93
-      ],
-      [
-        "2026-11-04",
-        62.86
-      ],
-      [
-        "2026-11-05",
-        61.57
-      ],
-      [
-        "2026-11-06",
-        60.28
-      ],
-      [
-        "2026-11-11",
-        58.78
-      ],
-      [
-        "2026-11-12",
-        57.73
-      ],
-      [
-        "2026-11-13",
-        57.16
-      ],
-      [
-        "2026-11-16",
-        56.86
-      ],
-      [
-        "2026-11-18",
-        56.32
-      ],
-      [
-        "2026-11-20",
-        55.31
-      ],
-      [
-        "2026-11-23",
-        55.02
-      ]
-    ],
-    "latest": 55.02,
-    "latest_asof": "2026-11-23",
-    "note": "55.02 is the CME Lean Hog Index for 2026-11-23, the latest published as of this run (the index runs a two-business-day lag; 2026-11-26 was Thanksgiving so no newer value exists). See src for why the two new points were admitted this session after two prior runs held them out.",
-    "asof": "2026-11-23"
-  },
-  "CUTOUT_EXTRA": [
-    [
-      "2026-10-13",
-      80.68
-    ],
-    [
-      "2026-10-29",
-      70.69
-    ],
-    [
-      "2026-11-02",
-      72.28
-    ],
-    [
-      "2026-11-03",
-      72.43
-    ],
-    [
-      "2026-11-04",
-      69.29
-    ],
-    [
-      "2026-11-05",
-      68.99
-    ],
-    [
-      "2026-11-06",
-      70.65
-    ],
-    [
-      "2026-11-09",
-      70.81
-    ],
-    [
-      "2026-11-10",
-      69.52
-    ],
-    [
-      "2026-11-11",
-      69.34
-    ],
-    [
-      "2026-11-12",
-      69.14
-    ],
-    [
-      "2026-11-13",
-      69.55
-    ],
-    [
-      "2026-11-16",
-      71.24
-    ],
-    [
-      "2026-11-17",
-      68.44
-    ],
-    [
-      "2026-11-18",
-      69.48
-    ],
-    [
-      "2026-11-19",
-      68.66
-    ],
-    [
-      "2026-11-20",
-      67.88
-    ],
-    [
-      "2026-11-23",
-      70.63
-    ],
-    [
-      "2026-11-24",
-      66.24
-    ],
-    [
-      "2026-11-25",
-      66.98
-    ],
-    [
-      "2026-11-27",
-      67.9
-    ],
-    [
-      "2026-11-30",
-      67.58
-    ]
+ "REPORT_DATE": "2026-12-01",
+ "FX_USDCAD": 1.432,
+ "FX_ASOF": "2026-11-18 (USD/CAD 1.4327 intraday high / ~1.4320 quoted, FXStreet via Mitrade; corroborated by Trading Economics 2026-11-16 'touched 1.43'. No 2026-11-20 close obtainable; dated honestly at 2026-11-18, not carried forward to today. Replaces a 1.385 figure dated 2026-11-05.)",
+ "NEGOTIATED": {
+  "asof": "2026-11-30",
+  "src": "2026-11-30 RUN. BASIS CHANGE, STATED PLAINLY. The headline now comes from LM_HG203 / AMS 2675 'DAILY DIRECT HOGS PLANT DELIVERED as of 1:30 PM', NATIONAL, dated Nov 30, 2026 - the SAME-DAY negotiated report - read from the PRIMARY USDA AMS 'National Daily Hog and Pork Summary'. Previous runs took this block from the LM_HG201 PRIOR-DAY table instead, which is structurally incapable of ever being fresh: validate.py grades this series at a 1-day limit and labels it 'Daily, ~2:00pm CT', which is LM_HG203's 1:30 PM timing, so LM_HG203 is what the gate was written for and the block had been reading the wrong report. Carcass base weighted average 33.23 on 5,285 head, range 32.00-34.00, 'Change from Prior Day: (-$0.14)', implying 33.37 on 2026-11-27. CROSS-CHECKED: the same document's IOWA/MINNESOTA print (AMS 2675/LM_HG206) gives 33.24, agreeing with the national 33.23 to the cent - an independently compiled regional sub-report, so a column mis-parse would show up as a divergence. The document prints this section WITHOUT column labels - raw text '$32.00 $34.00 $15.25 $29.50' then '$33.23 $23.51' with 'Head Count 5,285 2,533' - so the assignment is read off the section's own chart title, 'Negotiated Barrow and Gilts: Carcass Base Price Live Price': carcass range 32.00-34.00 and weighted average 33.23 on 5,285 head, live range 15.25-29.50 and weighted average 23.51 on 2,533 head. The 33.23/23.51 ratio of 0.71 is the normal carcass-to-live relationship, which supports that reading. SECOND SUPPORT for the magnitude: Barchart reported USDA's national base hog price at $31.80 on Friday 2026-11-20 - the same LM_HG203 series, same order of magnitude, confirming 33.23 is a national base print and not a mis-picked column. || SERIES MIXES TWO BASES - KNOWN AND DELIBERATE. 'Nov 25' 34.48 and 'Nov 27' 35.06 are LM_HG201 prior-day negotiated base prices (34.48 was already held in this file's PURCHASE_TYPES from the previous run; 35.06 is today's prior-day NEG column). 'Nov 30' 33.23 is LM_HG203 same-day. The two reports measure the same thing on a different footing - purchase day versus slaughter day - and differ by about a point. roll5 35.64 is therefore a mixed-basis mean of Nov 17 38.75, Nov 18 36.70, Nov 25 34.48, Nov 27 35.06 and Nov 30 33.23. A future run should put the whole series on LM_HG203 once enough same-day history accumulates. || This block is REPORTED BUT DELIBERATELY EXCLUDED FROM PI, as before, and negotiated is only 1.2% of producer-sold head today.\n\n|| 2026-12-01 RUN: HELD AT 2026-11-30 (33.23), which is age 1d and still FRESH at the gate's 1-day limit. Two newer prints were seen and NEITHER is written, because both are on a different footing from this block's LM_HG203 same-day 1:30 PM basis. (1) The Dec-1 MORNING direct-hog report gives a national negotiated carcass weighted average of 33.11 on only 2,857 head, range 28.00-35.00, with Iowa/Minnesota 33.93 and Western Cornbelt 33.13. The 2,857 head is roughly half the 5,285 this block carries for 2026-11-30, so it is a PART-DAY count, not the 1:30 PM full-day figure; the Western Cornbelt print of 33.13 corroborates the magnitude but the basis is still wrong. (2) The Dec-1 PRIOR-DAY report separately gives a national negotiated carcass average of 33.46 on 6,120 head, 'up 0.18', five-day rolling 32.66 - that is the LM_HG201 prior-day negotiated column for the 2026-11-30 slaughter, the purchase-day-versus-slaughter-day basis this block deliberately moved OFF on 2026-11-30. Writing either would reintroduce the mixed-basis problem the last run resolved. No Dec-1 1:30 PM national figure could be reached. roll5 and the series are therefore unchanged and still carry the mixed-basis caveat recorded above.",
+  "value": 33.23,
+  "prior": 33.37,
+  "chg": -0.14,
+  "low": 32.0,
+  "high": 34.0,
+  "roll5": 35.64,
+  "head": 5285,
+  "series": [
+   [
+    "Nov 4",
+    41.85
+   ],
+   [
+    "Nov 5",
+    41.79
+   ],
+   [
+    "Nov 6",
+    46.21
+   ],
+   [
+    "Nov 9",
+    49.43
+   ],
+   [
+    "Nov 10",
+    43.25
+   ],
+   [
+    "Nov 16",
+    40.04
+   ],
+   [
+    "Nov 17",
+    38.75
+   ],
+   [
+    "Nov 18",
+    36.7
+   ],
+   [
+    "Nov 25",
+    34.48
+   ],
+   [
+    "Nov 27",
+    35.06
+   ],
+   [
+    "Nov 30",
+    33.23
+   ]
+  ],
+  "mid_oct_ref": [
+   67.0,
+   72.0
   ]
+ },
+ "PRODUCER_ALL": {
+  "asof": "2026-11-30",
+  "src": "2026-12-01 RUN. LM_HG201-type 'National Daily Direct Hog Prior Day Report - Slaughtered Swine' as published 2026-12-01, covering the MONDAY 2026-11-30 slaughter - the rendering states that date explicitly ('Monday, November 30, 2026'), so unlike the previous run the coverage date did not have to be inferred from the prior-business-day convention. Total (all purchase types) carcass base 55.42 on 212,985 head. || READ FROM AN AGGREGATOR, ADMITTED ON TWO EXACT ARITHMETIC TIE-OUTS, because no primary document could be reached this session (see the stale-endpoint note below). Printed plant-delivered columns: Negotiated 4,470 head @ 33.62; Other Market Formula 18,483 @ 53.19; Swine or Pork Market Formula 123,963 @ 53.72; Other Purchase Arrangement 64,706 @ 61.25; Negotiated Formula 1,363 head, price not printed. TIE-OUT 1 (independent, unambiguous): 4,470 + 18,483 + 123,963 + 64,706 + 1,363 = 212,985, EXACTLY the printed total, so no head count can have been mis-parsed without breaking it. TIE-OUT 2 (a fitted parameter, so weaker): head-weighting the four priced columns gives 55.5515; the printed 55.42 over the full 212,985 head requires the unprinted Negotiated Formula column to be 35.00, which is a plausible round figure sitting inside the same document's printed negotiated carcass range of 32.00-35.00. The price is therefore consistent with every head count and every per-type price in the table simultaneously. || net IS SET TO null, NOT CARRIED FORWARD. The rendering prints no average net price for any purchase type, and the 58.04 held previously belongs to the 2026-11-27 slaughter; leaving it in place would have labelled a four-day-old net as current. null is data.py's own default for this field and no report or PI code path reads it. || HEAD COUNT: A PRIOR-RUN FIGURE NOW LOOKS WRONG AND IS FLAGGED FOR THE NEXT RUN. 212,985 producer-sold against the 498,000-head Nov 30 slaughter estimate is 42.8%. That is in line with the only primary LM_HG201 document reachable this session - the stale 2026-10-23 file, which prints producer-sold 234,433 against a 462,000 slaughter estimate, i.e. 50.7%, and whose printed total carcass base of 71.54 matches this series' own 'Oct 23' entry exactly, confirming both the document's date and the reading method. Against that, the 431,477 head written for 2026-11-27 by the previous run is 88% of its day's slaughter, roughly double the normal share, and now looks like a mis-read (plausibly a doubled or summed column) even though its PRICE of 57.02 did tie out against the per-type columns. 2026-11-27 IS LEFT EXACTLY AS IT WAS, value and date, because it cannot be re-verified from here - per RUNBOOK, an unverifiable figure is left alone rather than adjusted. A future run with a primary document should re-read that head count. || series: 'Nov 30' 55.42 appended, so the report's day-change is 55.42 - 57.02 = -1.60 against 2026-11-27. The 2026-11-20 and 2026-11-24 slaughter days remain absent and are not interpolated.",
+  "value": 55.42,
+  "net": null,
+  "head": 212985,
+  "series": [
+   [
+    "Oct 23",
+    71.54
+   ],
+   [
+    "Nov 2",
+    66.91
+   ],
+   [
+    "Nov 3",
+    66.15
+   ],
+   [
+    "Nov 4",
+    66.24
+   ],
+   [
+    "Nov 5",
+    64.95
+   ],
+   [
+    "Nov 6",
+    64.54
+   ],
+   [
+    "Nov 9",
+    62.46
+   ],
+   [
+    "Nov 10",
+    62.41
+   ],
+   [
+    "Nov 16",
+    60.65
+   ],
+   [
+    "Nov 17",
+    61.12
+   ],
+   [
+    "Nov 18",
+    60.04
+   ],
+   [
+    "Nov 25",
+    57.67
+   ],
+   [
+    "Nov 27",
+    57.02
+   ],
+   [
+    "Nov 30",
+    55.42
+   ]
+  ]
+ },
+ "PURCHASE_TYPES": {
+  "asof": "2026-11-30",
+  "src": "2026-12-01 RUN. Prior-day purchase-type table as published 2026-12-01, covering the 2026-11-30 slaughter - the same table as PRODUCER_ALL and admitted on the same two arithmetic tie-outs (see PRODUCER_ALL src). Columns as printed, NEG / OMF / SPMF / OPA: head 4,470 / 18,483 / 123,963 / 64,706; carcass base 33.62 / 53.19 / 53.72 / 61.25. Negotiated Formula (1,363 head) is included in the 212,985 total and its price is not printed, so it is not shown as a row - the same treatment as prior runs. Average net prices are NOT printed in this rendering and so are absent. Packer Owned is not present. THIN-MARKET NOTE FOR THE READER: negotiated is 2.1% of producer-sold head (4,470 of 212,985) and prices 27.63 points under the Other-Purchase-Arrangement column - still a very thin spot market setting a widely referenced print, which is why PI excludes it.",
+  "rows": [
+   [
+    "Negotiated",
+    4470,
+    33.62,
+    "spot / cash"
+   ],
+   [
+    "Other market formula",
+    18483,
+    53.19,
+    "futures / options"
+   ],
+   [
+    "Swine or pork mkt formula",
+    123963,
+    53.72,
+    "cutout-linked"
+   ],
+   [
+    "Other purchase arrangement",
+    64706,
+    61.25,
+    "fixed / window"
+   ]
+  ]
+ },
+ "CUTOUT": {
+  "asof": "2026-11-30",
+  "src": "2026-11-30 RUN. LM_PK602 / AMS 2498 'NATIONAL DAILY PORK REPORT FOB PLANT', read from the PRIMARY USDA AMS 'National Daily Hog and Pork Summary' at ams.usda.gov/mnreports/lsddhps.pdf, whose printed header is 'Nov 30, 2026 ... Des Moines, Iowa Mon'. STALE-ENDPOINT CHECK PASSED: the mnreports cache served a document dated 2026-11-30, i.e. today, not an old snapshot; re-read twice with identical text. Cutout 67.58, change (-0.32), so the prior session printed 67.90. CROSS-CHECKED THREE WAYS: (1) the implied 67.90 prior equals the figure Reuters/CME published for Friday 2026-11-27 verbatim - 'The pork carcass cutout value rose 92 cents to $67.90 per cwt, USDA data showed' (ThePigSite wire dated 2026-11-30 covering Friday trade); (2) that 67.90 chains exactly off the 66.98 already held for 2026-11-25 (66.98 + 0.92 = 67.90); (3) the six primal changes weighted at the standard AMS cutout composition give roughly -0.55 against the printed -0.32, same sign and order of magnitude (the composition weights are approximate, so this is a sanity check, not a tie-out). The document carries no AM/PM label on the cutout section - the only time printed is 'as of 1:30 PM' on the plant-delivered hog section - so the AM/PM split is taken from the AMS 2498/LM_PK602 report code, as in prior runs. Loads: total 280.68 (pork cuts 249.28 Lds + trim/process 31.40 Lds). NO prior-day loads figure is printed in today's document, so loads_prior is set to null rather than carried forward from 2026-11-19; it is unused by the report code. Primal prior-day values are back-calculated from the printed change column (Loin +0.41, Butt -8.81, Picnic -1.37, Rib -4.20, Ham +1.31, Belly +3.31), not read directly. The Butt's -8.81 is large but is what the document prints. || Series back-filled this session with the two sessions no prior run could reach: 2026-11-27 67.90 and 2026-11-30 67.58. 2026-11-20 67.88, 2026-11-23 70.63, 2026-11-24 66.24 and 2026-11-25 66.98 were already held in CUTOUT_EXTRA by earlier runs and are unchanged; 2026-11-20 67.88 was independently re-confirmed this session by two sources (Reuters wire 'fell 78 cents on Friday to $67.88' and Barchart 'back down 78 cents in the Friday PM report, at $67.88'). CUTOUT['series'] is now the trailing ten points of CUTOUT_EXTRA.\n\n|| 2026-12-01 RUN: HELD AT 2026-11-30 (67.58). A Dec-1 reading WAS found and is NOT written, because it is a MORNING, PART-DAY figure and this series is the LM_PK602 afternoon/final series. The Dec-1 MORNING report renders as carcass 68.42, change +0.84, with primals Loin 65.53 (-1.46), Butt 90.76 (+1.23), Picnic 60.04 (+5.21), Rib 132.12 (+1.72), Ham 64.15 (+1.34), Belly 65.36 (-0.09). The NUMBER ITSELF IS EFFECTIVELY PROVEN - eight exact tie-outs: all six primals and the carcass value, minus their printed changes, reproduce this block's own 2026-11-30 afternoon values to the cent (66.99 / 89.53 / 54.83 / 130.40 / 62.81 / 65.45 and 67.58), and the rendering's printed five-day carcass average of 67.42 is exactly the mean of this file's verified 66.24, 66.98, 67.90, 67.58 and 68.42. SO WHY IT IS STILL NOT WRITTEN: the Dec-1 load count is 179.53 (pork cuts 159.50 + trim/process 20.03) against 280.68 on 2026-11-30 - about two-thirds of a day's loads - which is the signature of a part-day morning print. Writing it would put an incomplete session into a final-session series that feeds PI's cutout momentum and the packer-margin proxy. The block stays at 2026-11-30, where it is still inside the gate's 1-day limit, and the morning direction is reported in the email instead. The Dec-1 AFTERNOON report could not be reached from here. || AGGREGATOR MIS-PARSE IDENTIFIED, AND ITS MECHANISM: the same rendering is HEADLINED 'cutout at 179.53 dollars'. 179.53 is the TOTAL LOADS figure (159.50 + 20.03), not a price - so the publisher prints the loads cell as the cutout. That is almost certainly the same bug behind the $183.77-against-$72.43 case recorded in RUNBOOK section 2, and it is why the carcass column, not the headline, is the field to read. A SECOND rendering of the same session was also seen and REJECTED OUTRIGHT: it claims report LM_PK601 'FOB Omaha', prints cutout 179.34 (+0.88), and its primals are this file's own values ROTATED BY ONE ROW (Loin 68.63, Butt 66.54, Picnic 90.79, Rib 61.15, Ham 133.65) - a row-offset mis-parse. Decisively, its prior-session column gives 2026-11-30 as 67.75 and 2026-11-27 as 68.50, both of which contradict figures this file verified three ways last session (67.58 and 67.90), so none of it was used. || STALE-ENDPOINT TRAP CONFIRMED AGAIN, EXACTLY AS RUNBOOK SECTION 2 WARNS: ams.usda.gov/mnreports/lsddhps.pdf today served a document dated Oct 23, 2026 (cutout 74.09) and ams.usda.gov/mnreports/ams_2498.pdf served one dated October 26, 2026 (cutout 73.80, loads 344.71). Both were checked against their printed internal dates and discarded. Had either been trusted, this report would have carried a cutout roughly six dollars high.",
+  "value": 67.58,
+  "prior": 67.9,
+  "chg": -0.32,
+  "loads": 280.68,
+  "loads_prior": null,
+  "series": [
+   [
+    "Nov 16",
+    71.24
+   ],
+   [
+    "Nov 17",
+    68.44
+   ],
+   [
+    "Nov 18",
+    69.48
+   ],
+   [
+    "Nov 19",
+    68.66
+   ],
+   [
+    "Nov 20",
+    67.88
+   ],
+   [
+    "Nov 23",
+    70.63
+   ],
+   [
+    "Nov 24",
+    66.24
+   ],
+   [
+    "Nov 25",
+    66.98
+   ],
+   [
+    "Nov 27",
+    67.9
+   ],
+   [
+    "Nov 30",
+    67.58
+   ]
+  ],
+  "primals": [
+   [
+    "Loin",
+    66.99,
+    66.58
+   ],
+   [
+    "Butt",
+    89.53,
+    98.34
+   ],
+   [
+    "Picnic",
+    54.83,
+    56.2
+   ],
+   [
+    "Rib",
+    130.4,
+    134.6
+   ],
+   [
+    "Ham",
+    62.81,
+    61.5
+   ],
+   [
+    "Belly",
+    65.45,
+    62.14
+   ]
+  ]
+ },
+ "BYPRODUCT": {
+  "asof": "2026-10-23",
+  "src": "AMS2810",
+  "value": 5.01,
+  "chg": -0.09
+ },
+ "SOWS": {
+  "asof": "2026-10-19",
+  "src": "LM_HG234",
+  "classes": [
+   [
+    "300-399",
+    60.73,
+    365,
+    1067,
+    30.0,
+    73.75
+   ],
+   [
+    "400-449",
+    62.78,
+    421,
+    580,
+    30.0,
+    76.69
+   ],
+   [
+    "450-499",
+    68.27,
+    475,
+    308,
+    48.0,
+    76.69
+   ],
+   [
+    "500-549",
+    71.82,
+    526,
+    1886,
+    62.12,
+    76.69
+   ],
+   [
+    "550/up",
+    72.0,
+    588,
+    667,
+    48.0,
+    76.75
+   ]
+  ],
+  "total_head": 4508,
+  "canada_origin_head": 865
+ },
+ "FEEDER_PIGS": {
+  "asof": "2026-10-23",
+  "src": "AMS2810",
+  "rows": [
+   [
+    "SEW 10-12 lb",
+    38.06,
+    22.35,
+    26.01
+   ],
+   [
+    "Feeder pig 40 lb",
+    44.9,
+    null,
+    44.9
+   ]
+  ]
+ },
+ "FEED": {
+  "asof": "2026-11-20",
+  "src": "2026-11-30 RUN. BLOCK asof DELIBERATELY HELD AT 2026-11-20, which is the OLDER of the two components, so the freshness gate still flags this block. Dec 26 SOYBEAN MEAL could not be obtained for any session after 2026-11-20 and REMAINS 341.00 AS OF 2026-11-20: GX94's closing tables carry whole soybeans but no meal, and Pro Farmer's 2026-11-30 'After the Bell' quotes only MARCH meal ('March soybean meal fell $0.80 to $360.00'), not December. No December meal figure was found, so none was written and nothing was interpolated from the March contract. || Dec 26 CORN IS UPDATED to 4.405 for 2026-11-30 (-0.0625) with 4.4675 for 2026-11-27 (+0.07), both from the GX94 closing commodity tables bylined 'Nov 30, 2026 | 2:30 PM' ('CORN DEC 4.40 1/2 down 6 1/4') and 'Nov 27, 2026 | 2:19 PM' ('CORN DEC 4.46 3/4 up 7'). The two readings chain exactly to each other - Nov 30's implied prior of 4.4675 is Nov 27's printed 4.46 3/4 - and GX94's hog and cattle lines on the same two pages were confirmed to the tick against Reuters and Pro Farmer this session, which is why the source is trusted here. SINGLE-SOURCE CAVEAT: no second source carries Dec 26 corn. Pro Farmer's March corn move of -6 1/4 cents for 2026-11-30 matches GX94's Dec corn move exactly, which corroborates the DIRECTION AND SIZE of the day's move but not the price level. Note also that Dec 26 corn is at first notice and in delivery, so the model should move to March before long. || Because corn is 2026-11-30 and meal is 2026-11-20, each sub-dict now carries its own asof. The feed-cost model reads a 10-day-old meal price; that is the honest state of this block. iowa_cash_corn unchanged at 4.06 as of 2026-11-02. || PREVIOUS RUN's note, retained: Dec 26 corn 4.345 for 2026-11-20 was confirmed by Pro Farmer 'After the Bell' 2026-11-20 and the GX94 2026-11-20 table; Dec 26 meal 341.00 was single-sourced from that same Pro Farmer piece.\n\n|| 2026-12-01 RUN: HELD IN FULL: block asof stays 2026-11-20, Dec 26 corn stays 4.405 as of 2026-11-30, Dec 26 soybean meal stays 341.00 as of 2026-11-20, so the gate still flags this block. No Dec-1 DECEMBER figure was found for either leg. Pro Farmer's 2026-12-01 'After the Bell' quotes only MARCH: 'March corn rose 3 3/4 cents to $4.60 1/2' and 'March soybean meal gained $2.70 to $362.70'. Neither was written and neither was used to infer a December level - the contracts are different and the March-December spread is not known here. GX94's Dec-1 closing commodity table, which carried Dec corn on the previous two runs, could not be retrieved this session. NOTE CARRIED FORWARD AND NOW DUE: Dec 26 corn is past first notice and in delivery as of 2026-12-01, so it is increasingly a stale, barely-traded contract. The feed-cost model should be moved to March; that is a model change, not a data update, so it is left for a run that can re-base the whole series rather than done silently here.",
+  "corn": {
+   "value": 4.405,
+   "prior": 4.4675,
+   "contract": "Dec 26",
+   "series": [
+    [
+     "Nov 2",
+     4.4825
+    ],
+    [
+     "Nov 3",
+     4.425
+    ],
+    [
+     "Nov 4",
+     4.4425
+    ],
+    [
+     "Nov 5",
+     4.4
+    ],
+    [
+     "Nov 6",
+     4.415
+    ],
+    [
+     "Nov 9",
+     4.3925
+    ],
+    [
+     "Nov 12",
+     4.425
+    ],
+    [
+     "Nov 13",
+     4.455
+    ],
+    [
+     "Nov 16",
+     4.4875
+    ],
+    [
+     "Nov 19",
+     4.39
+    ],
+    [
+     "Nov 20",
+     4.345
+    ],
+    [
+     "Nov 27",
+     4.4675
+    ],
+    [
+     "Nov 30",
+     4.405
+    ]
+   ],
+   "asof": "2026-11-30"
+  },
+  "sbm": {
+   "value": 341.0,
+   "prior": 332.3,
+   "contract": "Dec 26",
+   "series": [
+    [
+     "Nov 2",
+     319.6
+    ],
+    [
+     "Nov 3",
+     318.0
+    ],
+    [
+     "Nov 4",
+     318.6
+    ],
+    [
+     "Nov 5",
+     317.2
+    ],
+    [
+     "Nov 6",
+     319.2
+    ],
+    [
+     "Nov 9",
+     320.7
+    ],
+    [
+     "Nov 12",
+     325.4
+    ],
+    [
+     "Nov 13",
+     329.8
+    ],
+    [
+     "Nov 16",
+     334.6
+    ],
+    [
+     "Nov 19",
+     332.3
+    ],
+    [
+     "Nov 20",
+     341.0
+    ]
+   ],
+   "asof": "2026-11-20"
+  },
+  "iowa_cash_corn": {
+   "value": 4.06,
+   "asof": "2026-11-02"
+  },
+  "model": {
+   "corn_bu_per_head": 9.5,
+   "sbm_ton_per_head": 0.045,
+   "carcass_lb": 215
+  }
+ },
+ "SLAUGHTER": {
+  "asof": "2026-11-30",
+  "src": "2026-11-30 RUN. AMS 3208 / SJ_LS710 'DAILY HOG SLAUGHTER UNDER FIS', from the PRIMARY USDA AMS 'National Daily Hog and Pork Summary' dated Nov 30, 2026. Printed: Today (est) 498,000; Week Ago (est) 484,000; Year Ago (act) 484,671. || WEEK-TO-DATE IS DERIVED, NOT PRINTED. The document carries no WTD row - checked twice. Today is MONDAY, the first day of the USDA Mon-Sat slaughter week, so week-to-date is identically the day's figure: wtd_est 498,000, wtd_prior_week 484,000, wtd_year_ago 484,671. This is a definition, not an estimate, but it does mean the daily and WTD year-on-year figures that feed pi.py's supply block are the same number today (+2.75%) rather than two independent readings, so the supply block has less corroboration than on a mid-week run. || sat_est is LEFT AT 202,000 AND IS NOT CURRENT - it belongs to an earlier week. Today's document gives no Saturday estimate; the Saturday 2026-11-28 figure can only be backed out of the weekly total, which would be interpolation, so it was not done. || Weekly context printed in the same document: week ending 11/28/26 2,290,000 head (499.8 million lb), week ending 11/21/26 2,590,000 head (563.5 million lb); 2026 YTD 115,410,000 against 2025 YTD 116,144,000. The 11/21 figure of 2,590,000 is independently confirmed by Barchart's 'estimated by USDA at 2.59 million head' for that week. sched_peak unchanged.\n\n|| 2026-12-01 RUN: HELD AT 2026-11-30 (498,000 est), age 1d against a 3-day limit, so still FRESH. No Dec-1 slaughter estimate could be verified. A figure of 493,000 head 'for Tuesday' with a 977,000 weekly total WAS seen and is NOT used: it comes from the undated Barchart wire that this session identified as a LATE-SEPTEMBER article (it quotes the Oct 26 contract and a CME index of 81.21 on September 24), so its 'Tuesday' is a September Tuesday, not 2026-12-01. Coincidentally plausible magnitudes are exactly how that trap would do damage. sat_est remains 202,000 and remains NOT CURRENT - independently reconfirmed as an October-era figure this session, since the stale 2026-10-23 primary document reachable today prints Saturday 202,000 in its own slaughter table. It is still not interpolated from any weekly total.",
+  "today_est": 498000,
+  "sat_est": 202000,
+  "week_ago_est": 484000,
+  "year_ago_act": 484671,
+  "wtd_est": 498000,
+  "wtd_prior_week": 484000,
+  "wtd_year_ago": 484671,
+  "sched_peak": [
+   465110,
+   "2026-11-03"
+  ]
+ },
+ "CARCASS_WT": {
+  "asof": "2026-11-20",
+  "src": "LM_HG201 average carcass weights for the 2026-11-20 slaughter, from the National Daily Direct Prior Day Slaughtered Swine report released 2026-11-23. CONFIRMED by TWO INDEPENDENT RENDERINGS of that report, which agree to the hundredth on every producer purchase type: 220.41 negotiated, 221.42 other market formula, 221.56 swine/pork market formula, 222.54 other purchase arrangement, 221.88 combined producer-sold. The combined figure also reconciles ARITHMETICALLY: head-weighting the four types by the report's own head counts (6,228 / 31,737 / 171,282 / 107,061) gives 221.855 against the printed 221.88, and those head counts plus the 337 withheld negotiated-formula head sum to 316,645, exactly the printed producer-sold total. packer_owned 218.94 required adjudication: the two renderings SWAP the packer-owned and packer-sold labels (218.94 vs 222.89). The 218.94 assignment is used because it is the one that preserves the relationship in this file's own history - packer-owned ran 3.05 lb BELOW combined on 2026-11-17 (215.41 vs 218.46) and 2.94 lb below on 2026-11-20 (218.94 vs 221.88) - whereas 222.89 would put packer-owned above combined, inverting a spread that has been stable. 222.89 is independently accounted for as the packer-sold weight, which also carries the 56.10 packer-sold net. Weights rising into late November is seasonally normal and consistent with wire commentary on heavier weights adding supply. NOTE: the per-type BASE PRICES in this same report did NOT pass verification and were not written - see the NEGOTIATED and PRODUCER_ALL notes. || 2026-11-24 RUN: unchanged at 2026-11-20 and now INDEPENDENTLY RE-CONFIRMED. A third rendering of the 2026-11-23 release obtained this session reprints every per-type weight to the hundredth: 220.41 negotiated, 221.42 other market formula, 221.56 swine/pork market formula, 222.54 other purchase arrangement, 221.88 combined producer-sold, 222.89 packer-sold, 218.94 packer-owned - matching this block exactly, including the packer-owned/packer-sold assignment that required adjudication. Note the PRICES in that same rendering still fail the head-weighting test (see PRODUCER_ALL); the weights reconcile and the prices do not, which is why only the weights are carried.\n\n|| 2026-11-27 RUN: HELD AT 2026-11-20. The LM_HG201 rendering for the 2026-11-25 slaughter gives only three weights and none of them are the per-purchase-type series this block holds: producer-sold all types 220.34 lb (live 293.31), packer-sold 222.28 lb (live 293.30) and packer-owned 216.84 lb (live 286.11), with the prior slaughter day's average market hog at 219.00 lb carcass and an FFLI of 53.60 pct. The negotiated, SPMF, OMF and OPA weights are not published by that rendering at all. PI's supply block reads cw['negotiated'] minus cw['packer_owned'] as its backlog proxy, so writing only the packer-owned figure would change that spread using two different dates - the exact mislabelling this file exists to prevent. Held whole with its truthful 2026-11-20 date. For reference, if a later run obtains the per-type set, the all-types combined would move 221.88 -> 220.34 and packer-owned 218.94 -> 216.84, so the spread widens rather than narrows.\n\n|| 2026-12-01 RUN: HELD AT 2026-11-20. Neither Dec-1 rendering of the prior-day report prints average carcass weights by purchase type, so there was nothing to write. One related figure was seen and NOT used: a five-day rolling market-hog carcass weight of 221.78 lb on the Dec-1 morning report. It is a five-day rolling average across all hogs, not the per-purchase-type series this block holds, and it carries no date of its own; it is noted only because it sits close to the 221.88 combined producer-sold weight held here for 2026-11-20 and so gives no sign that weights have moved materially.",
+  "negotiated": 220.41,
+  "spmf": 221.56,
+  "omf": 221.42,
+  "opa": 222.54,
+  "combined": 221.88,
+  "packer_owned": 218.94
+ },
+ "INVENTORY": {
+  "asof": "2026-09-01",
+  "src": "HOGSPIGS",
+  "released": "2026-09-24",
+  "next_release": "late December 2026",
+  "rows": [
+   [
+    "All hogs & pigs",
+    74302,
+    75438,
+    -1.5
+   ],
+   [
+    "Kept for breeding",
+    5875,
+    5936,
+    -1.0
+   ],
+   [
+    "Market hogs",
+    68427,
+    69502,
+    -1.5
+   ]
+  ],
+  "weight_classes": [
+   [
+    "Under 50 lb",
+    21866,
+    22211,
+    -1.6,
+    "Jan-Feb 2027"
+   ],
+   [
+    "50-119 lb",
+    19976,
+    20283,
+    -1.5,
+    "Dec 26-Jan 27"
+   ],
+   [
+    "120-179 lb",
+    14142,
+    14358,
+    -1.5,
+    "Nov-Dec 2026"
+   ],
+   [
+    "180 lb +",
+    12443,
+    12650,
+    -1.6,
+    "Sep-mid Oct 2026"
+   ]
+  ],
+  "notes": "Smallest September breeding herd since 2013; fewest sows farrowing since 2002."
+ },
+ "COLD_STORAGE": {
+  "asof": "2026-10-31",
+  "src": "COLDSTOR || 2026-11-25 RUN: held at 2026-09-30. The OCTOBER figure was found and NOT written: the Barchart daily hog wire for the 2026-11-24 close reports \"406.1 million lbs of pork stocks at the end of October, 5.11% from the end of September, but still 7.98% above the same month last year\", which would give asof 2026-10-31, total_pork 406.1, mom_pct -5.11, yoy_pct +7.98 and an implied year-ago October of 376.1. It is single-sourced; its stated -5.11% does not quite reconcile against the 427.8 September figure held here (427.8 -> 406.1 is -5.07%), suggesting either a NASS revision to September or an unrounded base, which cannot be resolved from here; and the block's beef fields (beef, beef_mom, beef_yoy) were not quoted at all, so advancing asof would relabel three September beef figures as October. Recorded for a run that obtains the NASS Cold Storage release itself.\n\n|| 2026-11-27 RUN: ADVANCED from 2026-09-30 to 2026-10-31 and this block is now FRESH. Read from the PRIMARY NASS document: Cold Storage (November 2026), ISSN 1948-903X, 'Released November 24, 2026', at esmis.nal.usda.gov/sites/default/release-files/796164/cost1126.pdf. Table columns Oct 31 2026 | Sep 30 2026 | Oct 31 2025, in 1,000 lb: total frozen pork 406,106 | 427,977 | 376,097; pork bellies 20,938 | 20,730 | 15,676; hams total 128,269 | 160,556 | 101,801 (bone-in 68,185, boneless 60,084); total frozen beef 420,851 | 400,452 | 414,544; total frozen red meat 844,939 | 846,621 | 811,739. The document's own printed percentages (Oct 2026 as pct of year-ago / of month-ago) are pork 108/95, beef 102/105, red meat 104/100, bellies 134/101, and its highlights read 'Frozen pork supplies were down 5 percent from the previous month but up 8 percent from last year' and 'Stocks of pork bellies were up 1 percent from last month and up 34 percent from last year'. mom_pct -5.11 and yoy_pct +7.98 are computed from the table to two decimals. INDEPENDENTLY CORROBORATED TO THE SECOND DECIMAL by the Barchart daily hog wires for the 2026-11-24 and 2026-11-25 closes, which both state pork stocks of 406.1 million lb at the end of October, '5.11% below end of September' and '7.98% above the same month last year' - two unrelated publishers, and the percentages match the primary table exactly. series_2026 Sep revised 427.8 -> 428.0 and series_2025_derived Sep 2025 revised 392.5 -> 393.3 because the primary documents read this session print 427,977 and 393,319 for those month-ends; Oct 2025 376.1 is from the Nov document's year-ago column. bellies_jul (35.9) is left untouched - it is unused by report.py and charts.py - and the Oct 31 belly figure is recorded as bellies_oct.",
+  "released": "2026-11-24",
+  "next_release": "approx. 2026-12-22 (Nov 30 stocks)",
+  "total_pork": 406.1,
+  "mom_pct": -5.11,
+  "yoy_pct": 7.98,
+  "beef": 420.9,
+  "beef_mom": 5.09,
+  "beef_yoy": 1.52,
+  "series_2026": [
+   [
+    "Jun",
+    455.0
+   ],
+   [
+    "Jul",
+    439.4
+   ],
+   [
+    "Aug",
+    436.3
+   ],
+   [
+    "Sep",
+    428.0
+   ],
+   [
+    "Oct",
+    406.1
+   ]
+  ],
+  "series_2025_derived": [
+   [
+    "Jun",
+    null
+   ],
+   [
+    "Jul",
+    404.6
+   ],
+   [
+    "Aug",
+    389.6
+   ],
+   [
+    "Sep",
+    393.3
+   ],
+   [
+    "Oct",
+    376.1
+   ]
+  ],
+  "bellies_jul": 35.9,
+  "bellies_oct": 20.9
+ },
+ "EXPORTS": {
+  "asof": "2026-11-12",
+  "src": "USDA FAS Weekly Export Sales, Weekly Highlights report, read direct from apps.fas.usda.gov. The document states it covers the period 2026-10-30 to 2026-11-05 and its daily-reporting table is 'For Period Ending November 5, 2026', so asof is the 2026-11-05 week ending - NOT today. Primary-source single read; no second source was reachable. This replaces a block whose asof was the unparseable string 'mid-October 2026', which the freshness gate was scoring as MISSING. A newer FAS release covering the week ending 2026-11-12 may exist; its page could not be fetched this session, so the verified 2026-11-05 figures are used and the gate still flags the block as stale. Percentage changes are as FAS prints them, rounded to whole numbers.\n\n|| 2026-11-27 RUN: ADVANCED from the week ending 2026-11-05 to the week ending 2026-11-12. STILL STALE (age 15d against a 12d limit) but seven days fresher and, unlike the figures it replaces, read from the PRIMARY document: the USDA FAS Weekly Export Sales Highlights at apps.fas.usda.gov/esrqs/StaticReports/WeeklyHighlightsReport.pdf, whose printed period is 'November 6-12, 2026' and whose footer reads 'For Period Ending November 12, 2026'. Quoted: 'Pork: Net sales of 32,100 MT for 2026 were down 19 percent from the previous week and 18 percent from the prior 4-week average.' and 'Exports of 34,200 MT were down 6 percent from the previous week and 4 percent from the prior 4-week average.' Destinations are the document's own top five for each. NOTE THE SIGN CONVENTION: the wow and 4-week fields are now NEGATIVE because the document states declines; the values they replace were positive. PI's demand block reads net_sales_vs_4wk_pct and shipments_vs_4wk_pct directly, so this materially lowers the demand score - correctly, because pork export bookings fell 18 pct below their 4-week average in that week. WHY NOT FRESHER: this FAS endpoint is serving a file one to two weeks behind (the Nov 13-19 week would normally have released 2026-11-25 or 11-26, and 2026-11-26 was Thanksgiving). A single-source primary FAS document is the authority for this series, so no second rendering was required; the two aggregator figures seen this session were both unusable and are recorded so they are not mistaken for this series later - SwineWeb's 42,278 MT net sales / 37,637 MT shipments piece is dated 2026-10-30 and names no reporting week, and IndexBox's 794.45 figure for the week ending 2026-11-20 is AMS LM_PK640 EXPORT LOADS of 40,000 lb each, a different series in different units that must never be mixed into these metric-tonne fields.",
+  "net_sales_mt": 32100,
+  "net_sales_wow_pct": -19,
+  "net_sales_vs_4wk_pct": -18,
+  "shipments_mt": 34200,
+  "shipments_wow_pct": -6,
+  "shipments_vs_4wk_pct": -4,
+  "net_sales_by_dest": [
+   [
+    "Mexico",
+    16000
+   ],
+   [
+    "South Korea",
+    4700
+   ],
+   [
+    "Colombia",
+    3000
+   ],
+   [
+    "Japan",
+    2800
+   ],
+   [
+    "Dominican Republic",
+    1300
+   ]
+  ],
+  "shipments_by_dest": [
+   [
+    "Mexico",
+    16400
+   ],
+   [
+    "South Korea",
+    4000
+   ],
+   [
+    "Japan",
+    3400
+   ],
+   [
+    "China",
+    2900
+   ],
+   [
+    "Colombia",
+    1700
+   ]
+  ],
+  "share_of_production_pct": "25-30"
+ },
+ "COT": {
+  "asof": "2026-11-10",
+  "src": "CFTC. || 2026-11-23 RUN: the 2026-11-17 positions (released 2026-11-20) are now CONFIRMED BY TWO INDEPENDENT SOURCES for the futures-and-options COMBINED series: managed money net short 52,250 contracts, 1,166 more short on the week; commercials (producer/merchant/processor/user) net short 19,513, 375 more short on the week, with gross long 67.7K and short 87.3K; total open interest 481,665, down 192 on the week, 385 traders. Ag Optimus gives the exact figures and Farmbucks independently gives the rounded equivalents (-52.3K, 'sold 1.2K on the week', -19.5K net with -375 w/w, 482K OI down 192); they agree. The managed-money net short is described as the largest in the futures-and-options combined series since it begins in June 2006, and as the fourth consecutive record. DESPITE that confirmation the block is NOT advanced and keeps its 2026-11-10 asof. The reason: mm_long, mm_short and mm_net in this block are the FUTURES-ONLY managed money figures, and mm_net is what feeds the PI positioning input and the headline 'Fund net short' card. Neither source publishes the futures-only gross long/short components - both report the combined series only, and the CFTC endpoints themselves were serving a cached release dated 10/20/26. Setting asof to 2026-11-17 while mm_long/mm_short/mm_net still held 2026-11-10 values would label a carried-forward number as current in the one field that drives PI. Old values and OLD asof kept for the gate to grade. next_release for the 2026-11-24 positions is Monday 2026-11-30 15:30 ET, holiday-delayed.\n\n|| 2026-11-27 RUN: HELD AT 2026-11-10 for the futures-only fields PI actually reads, despite a newer report being available, and this is the one block where the newer data could not be put to use. THE 2026-11-17 REPORT (released 2026-11-20) WAS OBTAINED AND IS WELL CONFIRMED on a FUTURES-AND-OPTIONS basis: managed money net short 52,250 contracts, a build of 1,166 on the week, stated independently by Ag Optimus's COT report published 2026-11-23, by the Barchart wire for the 2026-11-20 close ('taking their record net short another 1,166 contracts higher to 52,250 contracts') and by Price Group's 2026-11-25 report; and 51,084 + 1,166 = 52,250 chains EXACTLY onto the futopt_net_reported already held here. Commercials net short 19,513 (a build of 375) and futures-and-options open interest 481,665 come from the same Ag Optimus table, and it calls this the fourth straight record in the series that begins June 2006. SEPARATELY, the LEGACY futures-only non-commercial figures for 2026-11-17 were obtained from finzdata: long 97,384, short 180,260, net -82,876, open interest 320,066, a build of 1,269 on the week. That source VALIDATES TWICE on overlap - its 2026-11-10 non-commercial net of -81,607 matches this file's large_spec_net exactly, and its 2026-10-20 net of -76,730 matches the official CFTC futures-only release fetched direct from cftc.gov this session. WHY NOTHING WAS WRITTEN ANYWAY: this block's primary fields mm_long, mm_short and mm_net are DISAGGREGATED MANAGED MONEY, FUTURES ONLY, and PI's positioning block reads COT['mm_net']. Managed money is not the same category as legacy non-commercial, so -82,876 cannot be written into mm_net, and no source reachable this session published disaggregated futures-only managed money for 11-17: cftc.gov/dea/futures/deacmesf.htm is STILL serving the 10/20/26 report (the same cached-file problem the 2026-11-20 run hit) and carries only the legacy format in any case. Writing the futures-and-options fields alone while mm_* stayed at 11-10 would put two different weeks under one asof. THE HANDOFF: a run that reaches the CFTC disaggregated futures-only file for 2026-11-17 can write mm_long/mm_short/mm_net and set asof 2026-11-17, and the rest of the week's figures are already recorded here - large_spec_net -82,876, futopt_net_reported -52,250, futopt_wow -1,166, futures OI 320,066, futures-and-options OI 481,665, commercials -19,513. Note the 2026-11-24 report would normally have released 2026-11-27 at 15:30 ET, after this run's send time, so 11-17 was the newest week available either way.\n\n|| 2026-12-01 RUN: HELD AT 2026-11-10 positions. A NEWER READING WAS FOUND AND IS NOT WRITTEN. Farmbucks reports disaggregated positions as of Tuesday 2026-11-24, published Monday 2026-11-30: managed money net -52.0K (bought 290 on the week, net short for 26 straight weeks); producers and merchants net -18.7K (long 68.9K, short 87.6K, +815 on the week); open interest 493K, up 11.0K, 387 traders. TWO REASONS IT IS NOT WRITTEN. (1) It is INCOMPLETE in a way that would visibly corrupt the report: Farmbucks gives a managed-money NET only and no long or short legs, while report.py prints mm_long, mm_short and mm_net side by side in the same table. Writing mm_net = -52,000 over the 2026-11-10 legs of 77,046 and 139,282 would put a table on the page whose long minus short does not equal its own net. (2) It is SINGLE-SOURCED and rounded to the nearest hundred contracts, with no arithmetic check available against it. THE PRIMARY SOURCE WAS TRIED AND FAILED THE SAME WAY IT DID ON 2026-11-20: cftc.gov/dea/futures/deacmelf.htm today served a cached file whose own header reads 'Commitments of Traders - Futures Only, October 20, 2026', six weeks stale - and that file is in the LEGACY Non-Commercial/Commercial format, whose categories are not the disaggregated managed-money ones this block holds, so even its numbers could not have been dropped in. Per RUNBOOK, the figure stays unverified and the gate flags it. next_release IS corrected to 2026-12-04 (the Dec-1 positions report, due Friday 3:30 pm ET) - that is forward schedule metadata, not a position figure, and asof is untouched at 2026-11-10.",
+  "released": "2026-11-16",
+  "next_release": "2026-12-04",
+  "mm_long": 77046,
+  "mm_short": 139282,
+  "mm_net": -62236,
+  "mm_net_prior": -59072,
+  "large_spec_net": -81607,
+  "futopt_net_reported": -51084,
+  "futopt_wow": -592,
+  "cme_index": 63.93,
+  "cme_index_asof": "2026-11-03",
+  "contract_lb": 40000,
+  "pct_rank_note": "Managed money net short (futures only) widened to 62,236 contracts from 59,072, a fifth straight weekly build and the largest in the disaggregated series. On a futures-and-options basis the net short is 51,084, which one COT analysis calls the largest since the series began in June 2006. Futures open interest 311,751; futures-and-options open interest 481,857, up 4,754 on the week. Release was pushed from Friday 2026-11-13 to Monday 2026-11-16 by a federal holiday. cme_index below is still the 2026-11-03 reading and carries its own date. || 2026-11-20: positions here are still the 2026-11-10 reading. The 2026-11-17 report released today could not be obtained (CFTC served a cached 10/20/26 file)."
+ },
+ "FUTURES": {
+  "asof": "2026-12-01",
+  "src": "2026-12-01 RUN. 2026-12-01 CME settlements. THE WHOLE DEC-1 CHAIN RECONCILES EXACTLY AGAINST THE INDEPENDENTLY VERIFIED 2026-11-30 SETTLEMENTS, AND FEB IS DOUBLE-SOURCED TO THE THOUSANDTH. (1) Pro Farmer 'After the Bell' bylined 'December 01, 2026 01:52 PM' (after the 13:05 CT close) prints February to full precision: 'February lean hog futures rose $2.475 to $60.10, nearer the daily high and hit a two-week high.' (2) Farmbucks' HE chain (its Pricing page) ROUNDS to 2dp and gives Dec 54.98 +2.25 +4.27%, Feb 60.10 +2.48 +4.30%, Apr 67.85 +1.70 +2.57%, plus the May-Dec 27 tail. Farmbucks' Feb change of +2.48 is the 2dp rounding of Pro Farmer's +2.475 and its Feb level matches exactly, which is what identifies this Farmbucks snapshot as the Dec 1 CLOSE rather than an intraday or stale reading - the same page-load cross-validation this file used on 2026-11-30. || FULL RECONCILIATION, ALL NINE CONTRACTS: every Dec-1 price and every change is tick-valid (a whole multiple of 0.025), every price equals the 2026-11-30 settlement plus the printed change EXACTLY, and every one of the nine printed percentage changes reproduces to the hundredth off the 2026-11-30 base - Dec 2.250/52.725=4.27, Feb 2.475/57.625=4.30, Apr 1.700/66.150=2.57, May 1.950/73.125=2.67, Jun 2.100/82.325=2.55, Jul 2.000/85.350=2.34, Aug 1.825/86.700=2.10, Oct 1.475/74.825=1.97, Dec 27 1.550/67.700=2.29. The literal 2dp prints 54.98 and 2.48 are NOT tick-valid; 54.975 and 2.475 are, so the thousandths are recovered from tick validity plus the exact chain, not guessed. None of the three appended closes is back-calculated from a change alone, so all three are derived=false. || SINGLE-SOURCE CAVEAT: Dec 26 and Apr 27 rest on Farmbucks alone - Pro Farmer quotes only February. They are admitted because the snapshot's identity is established by the exactly-confirmed Feb figure on the same page-load, and because both are tick-valid and chain exactly. GX94's 2026-12-01 closing commodity table, the usual second route for Dec, could not be retrieved this session (the page returned a client error), and Brownfield's 2026-12-01 closing futures page likewise failed. || SOURCES CHECKED AND REJECTED: (a) a Barchart wire headlined 'Hogs Rally Back on Tuesday' quotes 'Oct 26 Hogs closed at $79.375', 'Dec 26 Hogs closed at $69.700', 'Feb 27 Hogs closed at $70.625' and a CME index of $81.21 on September 24 - it is a LATE-SEPTEMBER article (the Oct 26 contract was still trading) with no printed date, and NONE of its figures were used; (b) Investing.com's lean hog history is a CONTINUOUS front-month series (LHc1) whose newest row is 2026-10-09 at 75.05, i.e. the expiring October contract - the exact splice the RUNBOOK forbids - and was not used; (c) Farmbucks' OVERVIEW page is cached at 'Nov 30, 1:04 PM UTC-6' and still prints the Nov 30 chain (Dec 52.73, Feb 57.63, Apr 66.15) while saying 'opens Tue 08:30 CT', so only the Pricing page carries Dec 1; (d) barchart.com quote pages were not retrievable. || perf['Dec 26']: 1d 4.27 and 1w 6.13 are computed here - 1w against the 2026-11-24 close of 51.80, which is exactly one calendar week back and five trading sessions (2026-11-26 Thanksgiving and the weekend did not trade). ytd -32.97 and 1y -28.65 are RESCALED from the prior run's figures by holding their implied anchors constant (82.01 and 77.05); they are derived, not read, and are display-only - pi.py reads only perf['Dec 26']['1w'].",
+  "contracts": [
+   "Dec 26 (HEZ26)",
+   "Feb 27 (HEG27)",
+   "Apr 27 (HEJ27)"
+  ],
+  "front_weight": [
+   0.6,
+   0.25,
+   0.15
+  ],
+  "latest": {
+   "Dec 26": {
+    "px": 54.975,
+    "chg": 2.25,
+    "pct": 4.27
+   },
+   "Feb 27": {
+    "px": 60.1,
+    "chg": 2.475,
+    "pct": 4.3
+   },
+   "Apr 27": {
+    "px": 67.85,
+    "chg": 1.7,
+    "pct": 2.57
+   }
+  },
+  "curve": {
+   "2026-10-23": {
+    "Dec 26": 65.575,
+    "Feb 27": 67.625,
+    "Apr 27": 72.675,
+    "May 27": 78.575,
+    "Jun 27": 87.7,
+    "Jul 27": 90.3,
+    "Aug 27": 90.625,
+    "Oct 27": 78.075,
+    "Dec 27": 71.75
+   },
+   "2026-11-04": {
+    "Dec 26": 57.55,
+    "Feb 27": 62.3,
+    "Apr 27": 68.33,
+    "May 27": 74.95,
+    "Jun 27": 83.93,
+    "Jul 27": 87.15,
+    "Aug 27": 88.1,
+    "Oct 27": 77.35,
+    "Dec 27": 70.95
+   },
+   "2026-11-05": {
+    "Dec 26": 55.1,
+    "Feb 27": 60.18,
+    "Apr 27": 67.13,
+    "May 27": 73.98,
+    "Jun 27": 83.05
+   },
+   "2026-11-06": {
+    "Dec 26": 53.525,
+    "Feb 27": 58.7,
+    "Apr 27": 66.5,
+    "May 27": 73.93,
+    "Jun 27": 82.85,
+    "Jul 27": 85.93,
+    "Aug 27": 86.78,
+    "Oct 27": 76.28,
+    "Dec 27": 69.83
+   },
+   "2026-11-09": {
+    "Dec 26": 55.875,
+    "Feb 27": 60.825,
+    "Apr 27": 66.825,
+    "May 27": 73.225,
+    "Jun 27": 82.025,
+    "Jul 27": 85.075,
+    "Aug 27": 86.1,
+    "Oct 27": 75.575,
+    "Dec 27": 69.45
+   },
+   "2026-11-10": {
+    "Dec 26": 55.8,
+    "Feb 27": 60.75,
+    "Apr 27": 66.9,
+    "May 27": 73.575,
+    "Jun 27": 82.225,
+    "Jul 27": 85.175,
+    "Aug 27": 86.0,
+    "Oct 27": 74.95,
+    "Dec 27": 68.425
+   },
+   "2026-11-11": {
+    "Dec 26": 56.025,
+    "Feb 27": 60.525,
+    "Apr 27": 66.475,
+    "May 27": 73.075,
+    "Jun 27": 81.925,
+    "Jul 27": 84.9,
+    "Aug 27": 85.8,
+    "Oct 27": 74.875,
+    "Dec 27": 68.525
+   },
+   "2026-11-12": {
+    "Dec 26": 55.15,
+    "Feb 27": 61.0,
+    "Apr 27": 66.825,
+    "May 27": 72.925,
+    "Jun 27": 81.8,
+    "Jul 27": 84.625,
+    "Aug 27": 85.575,
+    "Oct 27": 74.75,
+    "Dec 27": 68.375
+   },
+   "2026-11-13": {
+    "Dec 26": 55.45,
+    "Feb 27": 61.375,
+    "Apr 27": 68.5,
+    "May 27": 74.875,
+    "Jun 27": 84.2,
+    "Jul 27": 86.675,
+    "Aug 27": 87.525,
+    "Oct 27": 76.325,
+    "Dec 27": 69.775
+   },
+   "2026-11-16": {
+    "Dec 26": 55.35,
+    "Feb 27": 60.675,
+    "Apr 27": 67.975,
+    "May 27": 74.675,
+    "Jun 27": 84.0,
+    "Jul 27": 86.825,
+    "Aug 27": 87.85,
+    "Oct 27": 76.525,
+    "Dec 27": 69.975
+   },
+   "2026-11-17": {
+    "Dec 26": 53.1,
+    "Feb 27": 58.325,
+    "Apr 27": 65.525,
+    "May 27": 72.1,
+    "Jun 27": 81.425,
+    "Jul 27": 84.55,
+    "Aug 27": 85.675,
+    "Oct 27": 74.45,
+    "Dec 27": 67.95
+   },
+   "2026-11-20": {
+    "Dec 26": 52.6,
+    "Feb 27": 56.975,
+    "Apr 27": 64.675,
+    "May 27": 72.1,
+    "Jun 27": 81.225,
+    "Jul 27": 84.4,
+    "Aug 27": 85.675,
+    "Oct 27": 73.875,
+    "Dec 27": 66.95
+   },
+   "2026-11-23": {
+    "Dec 26": 52.45,
+    "Feb 27": 57.275,
+    "Apr 27": 64.025,
+    "May 27": 71.475,
+    "Jun 27": 80.375,
+    "Jul 27": 83.525,
+    "Aug 27": 85.0,
+    "Oct 27": 73.15,
+    "Dec 27": 66.0
+   },
+   "2026-11-24": {
+    "Dec 26": 51.8,
+    "Feb 27": 56.425,
+    "Apr 27": 63.85,
+    "May 27": 71.125,
+    "Jun 27": 80.2,
+    "Jul 27": 83.575,
+    "Aug 27": 85.175,
+    "Oct 27": 73.375,
+    "Dec 27": 66.35
+   },
+   "2026-11-25": {
+    "Dec 26": 49.925,
+    "Feb 27": 55.425
+   },
+   "2026-11-27": {
+    "Dec 26": 50.975,
+    "Feb 27": 56.0,
+    "Apr 27": 64.025
+   },
+   "2026-11-30": {
+    "Dec 26": 52.725,
+    "Feb 27": 57.625,
+    "Apr 27": 66.15,
+    "May 27": 73.125,
+    "Jun 27": 82.325,
+    "Jul 27": 85.35,
+    "Aug 27": 86.7,
+    "Oct 27": 74.825,
+    "Dec 27": 67.7
+   },
+   "2026-12-01": {
+    "Dec 26": 54.975,
+    "Feb 27": 60.1,
+    "Apr 27": 67.85,
+    "May 27": 75.075,
+    "Jun 27": 84.425,
+    "Jul 27": 87.35,
+    "Aug 27": 88.525,
+    "Oct 27": 76.3,
+    "Dec 27": 69.25
+   }
+  },
+  "dec26": [
+   [
+    "2026-09-30",
+    69.43,
+    true
+   ],
+   [
+    "2026-10-09",
+    67.825,
+    false
+   ],
+   [
+    "2026-10-12",
+    68.375,
+    true
+   ],
+   [
+    "2026-10-13",
+    68.025,
+    false
+   ],
+   [
+    "2026-10-23",
+    65.575,
+    false
+   ],
+   [
+    "2026-10-28",
+    58.6,
+    true
+   ],
+   [
+    "2026-10-29",
+    59.825,
+    false
+   ],
+   [
+    "2026-11-03",
+    58.6,
+    true
+   ],
+   [
+    "2026-11-04",
+    57.55,
+    false
+   ],
+   [
+    "2026-11-05",
+    55.1,
+    false
+   ],
+   [
+    "2026-11-06",
+    53.525,
+    false
+   ],
+   [
+    "2026-11-09",
+    55.875,
+    false
+   ],
+   [
+    "2026-11-10",
+    55.8,
+    false
+   ],
+   [
+    "2026-11-11",
+    56.025,
+    false
+   ],
+   [
+    "2026-11-12",
+    55.15,
+    false
+   ],
+   [
+    "2026-11-13",
+    55.45,
+    false
+   ],
+   [
+    "2026-11-16",
+    55.35,
+    false
+   ],
+   [
+    "2026-11-17",
+    53.1,
+    false
+   ],
+   [
+    "2026-11-18",
+    51.35,
+    false
+   ],
+   [
+    "2026-11-19",
+    52.425,
+    false
+   ],
+   [
+    "2026-11-20",
+    52.6,
+    false
+   ],
+   [
+    "2026-11-23",
+    52.45,
+    false
+   ],
+   [
+    "2026-11-24",
+    51.8,
+    false
+   ],
+   [
+    "2026-11-25",
+    49.925,
+    false
+   ],
+   [
+    "2026-11-27",
+    50.975,
+    false
+   ],
+   [
+    "2026-11-30",
+    52.725,
+    false
+   ],
+   [
+    "2026-12-01",
+    54.975,
+    false
+   ]
+  ],
+  "feb27": [
+   [
+    "2026-10-09",
+    69.25,
+    false
+   ],
+   [
+    "2026-10-23",
+    67.625,
+    false
+   ],
+   [
+    "2026-10-29",
+    64.725,
+    false
+   ],
+   [
+    "2026-11-03",
+    63.53,
+    true
+   ],
+   [
+    "2026-11-04",
+    62.3,
+    false
+   ],
+   [
+    "2026-11-05",
+    60.18,
+    false
+   ],
+   [
+    "2026-11-06",
+    58.7,
+    false
+   ],
+   [
+    "2026-11-09",
+    60.825,
+    false
+   ],
+   [
+    "2026-11-10",
+    60.75,
+    false
+   ],
+   [
+    "2026-11-11",
+    60.525,
+    false
+   ],
+   [
+    "2026-11-12",
+    61.0,
+    false
+   ],
+   [
+    "2026-11-13",
+    61.375,
+    false
+   ],
+   [
+    "2026-11-16",
+    60.675,
+    false
+   ],
+   [
+    "2026-11-17",
+    58.325,
+    false
+   ],
+   [
+    "2026-11-18",
+    57.15,
+    false
+   ],
+   [
+    "2026-11-19",
+    58.05,
+    false
+   ],
+   [
+    "2026-11-20",
+    56.975,
+    false
+   ],
+   [
+    "2026-11-23",
+    57.275,
+    false
+   ],
+   [
+    "2026-11-24",
+    56.425,
+    false
+   ],
+   [
+    "2026-11-25",
+    55.425,
+    false
+   ],
+   [
+    "2026-11-27",
+    56.0,
+    false
+   ],
+   [
+    "2026-11-30",
+    57.625,
+    false
+   ],
+   [
+    "2026-12-01",
+    60.1,
+    false
+   ]
+  ],
+  "apr27": [
+   [
+    "2026-10-23",
+    72.675,
+    false
+   ],
+   [
+    "2026-11-03",
+    69.38,
+    true
+   ],
+   [
+    "2026-11-04",
+    68.33,
+    false
+   ],
+   [
+    "2026-11-05",
+    67.13,
+    false
+   ],
+   [
+    "2026-11-06",
+    66.5,
+    false
+   ],
+   [
+    "2026-11-09",
+    66.825,
+    false
+   ],
+   [
+    "2026-11-10",
+    66.9,
+    false
+   ],
+   [
+    "2026-11-11",
+    66.475,
+    false
+   ],
+   [
+    "2026-11-12",
+    66.825,
+    false
+   ],
+   [
+    "2026-11-13",
+    68.5,
+    false
+   ],
+   [
+    "2026-11-16",
+    67.975,
+    false
+   ],
+   [
+    "2026-11-17",
+    65.525,
+    false
+   ],
+   [
+    "2026-11-18",
+    65.15,
+    false
+   ],
+   [
+    "2026-11-20",
+    64.675,
+    false
+   ],
+   [
+    "2026-11-23",
+    64.025,
+    false
+   ],
+   [
+    "2026-11-24",
+    63.85,
+    false
+   ],
+   [
+    "2026-11-27",
+    64.025,
+    true
+   ],
+   [
+    "2026-11-30",
+    66.15,
+    false
+   ],
+   [
+    "2026-12-01",
+    67.85,
+    false
+   ]
+  ],
+  "front_continuous_oct_contract": [
+   [
+    "2026-09-10",
+    83.15
+   ],
+   [
+    "2026-09-11",
+    81.53
+   ],
+   [
+    "2026-09-14",
+    79.6
+   ],
+   [
+    "2026-09-15",
+    79.07
+   ],
+   [
+    "2026-09-16",
+    78.68
+   ],
+   [
+    "2026-09-17",
+    78.9
+   ],
+   [
+    "2026-09-18",
+    78.1
+   ],
+   [
+    "2026-09-21",
+    78.15
+   ],
+   [
+    "2026-09-22",
+    79.28
+   ],
+   [
+    "2026-09-23",
+    79.88
+   ],
+   [
+    "2026-09-24",
+    79.2
+   ],
+   [
+    "2026-09-25",
+    78.22
+   ],
+   [
+    "2026-09-28",
+    78.25
+   ],
+   [
+    "2026-09-29",
+    79.38
+   ],
+   [
+    "2026-09-30",
+    78.72
+   ],
+   [
+    "2026-10-01",
+    77.5
+   ],
+   [
+    "2026-10-02",
+    77.88
+   ],
+   [
+    "2026-10-05",
+    77.85
+   ],
+   [
+    "2026-10-06",
+    77.93
+   ],
+   [
+    "2026-10-07",
+    76.93
+   ],
+   [
+    "2026-10-08",
+    75.82
+   ],
+   [
+    "2026-10-09",
+    75.05
+   ]
+  ],
+  "perf": {
+   "Dec 26": {
+    "1d": 4.27,
+    "1w": 6.13,
+    "ytd": -32.97,
+    "1y": -28.65
+   }
+  },
+  "min_sessions": {
+   "rsi14": 30,
+   "macd": 60
+  }
+ },
+ "LH_INDEX": {
+  "src": "CME || 2026-11-24 RUN: held at 2026-11-18 (56.32). No newer index value published to any reachable source. One consistency check was available and PASSES: the CME wire published 2026-11-19 quotes the index \"last quoted at 56.86 cents per pound, its lowest value since August 2020\", which is exactly the 2026-11-16 value held in this series and confirms the two-business-day publication lag that this block's convention assumes. || 2026-11-25 RUN: held at 2026-11-18 (56.32). A NEWER value was found and NOT written: the Barchart daily hog wire for the 2026-11-24 close states \"The CME Lean Hog Index was down 46 cents on November 20 at $55.31\". It is plausible and continues the decline this series already shows (56.86 on 11-16, 56.32 on 11-18), and it implies a 2026-11-19 value of 55.77 that was never published anywhere reachable. It is NOT written because it is SINGLE-SOURCED and, unlike the 56.32 now held, it comes with NO independent arithmetic check - the 56.32 was admitted on a single source only because it reconciled EXACTLY against two separately verified figures (56.32 - 52.60 = the published 3.72 basis over December, and 57.73 - 55.35 = the published 2.38 basis for 11-16). No published basis figure exists to test 55.31 against, so it does not meet the bar the held value met. LH_INDEX['latest'] feeds PI's cash block directly, so admitting it would move the indicator on one unchecked number. || A CONFLICTING FIGURE WAS ALSO SEEN AND REJECTED: Price Group's weekly ag report published 2026-11-25 states \"The CME Lean Hog Index was down another $2.46 this week at $58.78 as of November 18\". That contradicts the 56.32 held here for the same date. It is judged WRONG and the held value is kept: 58.78 is exactly this series' own 2026-11-11 value, i.e. the publisher appears to be a week behind on this field, its implied prior of 61.24 appears nowhere in the series, and its COT field is likewise a week stale (positions \"week ending 11/17\" in a 2026-11-25 piece). Its cutout field, by contrast, is internally correct for the week ending 11-20 (down 1.67 to 67.88, chaining off the 69.55 held for 11-13), so the piece is not wholly unreliable - only its index date is. Per RUNBOOK, two sources disagreeing materially means the figure stays unverified and the gate flags it.\n\n|| 2026-11-27 RUN: ADVANCED from 2026-11-18 (56.32) to 2026-11-23 (55.02); 2026-11-20 (55.31) appended with it. This block is now FRESH. The 2026-11-25 run held 55.31 out as single-sourced with no arithmetic check. What changed this session: (1) THE ANCHOR IS NOW TRIPLE-CONFIRMED. The 56.32 for 2026-11-18 is stated by the Barchart wire for the 2026-11-20 close ('The CME Lean Hog Index was down 27 cents on November 18 at $56.32') AND by Ag Optimus's COT report published 2026-11-23 ('The CME Lean Hog Index was $56.32 for Nov. 18'), on top of the two basis reconciliations already recorded above. (2) THE TWO NEW POINTS CHAIN EXACTLY ACROSS TWO SEPARATE PUBLICATION DAYS. The Barchart wire for the 2026-11-24 close states 'The CME Lean Hog Index was down 46 cents on November 20 at $55.31'; the Barchart wire for the 2026-11-25 close states 'The CME Lean Hog Index was down 29 cents on November 23 at $55.02'. 55.31 - 0.29 = 55.02 exactly, so each wire's stated level and stated change reproduce the other's level. A mis-parse would have to recur self-consistently on two different days AND land on a value continuing the independently confirmed 56.32. (3) These are PROSE figures in a narrative wire, not a parsed AMS table, so the column-summing failure mode RUNBOOK warns about does not apply; and the 2026-11-25 run re-confirmed three of this file's PM cutout values from the same Barchart wire series 'all three matching to the cent'. (4) Direction and magnitude agree with every other cash series this session - cutout 68.66 -> 66.98 and producer base 60.04 -> 57.67 over the same span. LIMITATION, STATED PLAINLY: this remains ONE publisher. There is no published basis figure for 11-20 or 11-23 to test against, so this is weaker than the 56.32 admission, which reconciled against two separately verified figures. It is written because LH_INDEX['latest'] feeds PI's cash block and a 9-day-old index was distorting the basis component more than the residual parse risk on a two-day self-consistent chain. REJECTED AGAIN THIS SESSION: Price Group's Ag Marketing Report of 2026-11-25 repeats 'The CME Lean Hog Index was down another $2.46 this week at $58.78 as of November 18'. 58.78 is this series' own 2026-11-11 value, i.e. the same one-week publication lag the 2026-11-25 run diagnosed. It is wrong and is not used. Implied but NOT written: a 2026-11-19 value of about 55.77 (56.32 -> 55.31 is -1.01 while the 11-20 change is stated as -0.46); no source publishes 11-19, so no point was invented for it and the series simply skips that date.\n\n|| 2026-12-01 RUN: HELD AT 2026-11-23 (55.02). No newer CME Lean Hog Index value could be verified from any reachable source, so this block stays STALE at age 8d against a 4-day limit. The only index figure seen this session was '$81.21 on September 24', from the undated Barchart wire that was identified as a late-September article and rejected wholesale; it is nowhere near the current level and was not used. Farmbucks, which carried the Dec-1 futures chain, does not publish the index. LH_INDEX['latest'] feeds PI's cash block directly, which is the reason this block is held rather than filled with the nearest available number.",
+  "points": [
+   [
+    "2026-10-07",
+    78.41
+   ],
+   [
+    "2026-10-28",
+    67.3
+   ],
+   [
+    "2026-10-29",
+    68.3
+   ],
+   [
+    "2026-11-02",
+    64.99
+   ],
+   [
+    "2026-11-03",
+    63.93
+   ],
+   [
+    "2026-11-04",
+    62.86
+   ],
+   [
+    "2026-11-05",
+    61.57
+   ],
+   [
+    "2026-11-06",
+    60.28
+   ],
+   [
+    "2026-11-11",
+    58.78
+   ],
+   [
+    "2026-11-12",
+    57.73
+   ],
+   [
+    "2026-11-13",
+    57.16
+   ],
+   [
+    "2026-11-16",
+    56.86
+   ],
+   [
+    "2026-11-18",
+    56.32
+   ],
+   [
+    "2026-11-20",
+    55.31
+   ],
+   [
+    "2026-11-23",
+    55.02
+   ]
+  ],
+  "latest": 55.02,
+  "latest_asof": "2026-11-23",
+  "note": "55.02 is the CME Lean Hog Index for 2026-11-23, the latest published as of this run (the index runs a two-business-day lag; 2026-11-26 was Thanksgiving so no newer value exists). See src for why the two new points were admitted this session after two prior runs held them out.",
+  "asof": "2026-11-23"
+ },
+ "CUTOUT_EXTRA": [
+  [
+   "2026-10-13",
+   80.68
+  ],
+  [
+   "2026-10-29",
+   70.69
+  ],
+  [
+   "2026-11-02",
+   72.28
+  ],
+  [
+   "2026-11-03",
+   72.43
+  ],
+  [
+   "2026-11-04",
+   69.29
+  ],
+  [
+   "2026-11-05",
+   68.99
+  ],
+  [
+   "2026-11-06",
+   70.65
+  ],
+  [
+   "2026-11-09",
+   70.81
+  ],
+  [
+   "2026-11-10",
+   69.52
+  ],
+  [
+   "2026-11-11",
+   69.34
+  ],
+  [
+   "2026-11-12",
+   69.14
+  ],
+  [
+   "2026-11-13",
+   69.55
+  ],
+  [
+   "2026-11-16",
+   71.24
+  ],
+  [
+   "2026-11-17",
+   68.44
+  ],
+  [
+   "2026-11-18",
+   69.48
+  ],
+  [
+   "2026-11-19",
+   68.66
+  ],
+  [
+   "2026-11-20",
+   67.88
+  ],
+  [
+   "2026-11-23",
+   70.63
+  ],
+  [
+   "2026-11-24",
+   66.24
+  ],
+  [
+   "2026-11-25",
+   66.98
+  ],
+  [
+   "2026-11-27",
+   67.9
+  ],
+  [
+   "2026-11-30",
+   67.58
+  ]
+ ]
 }
